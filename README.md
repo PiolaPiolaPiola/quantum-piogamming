@@ -80,6 +80,14 @@ npm run verify   # typecheck, lint and unit tests
 npm run build    # production build in dist/
 ```
 
+Local backend (Amplify Gen 3, no AWS account needed). Requires Docker and the AWS CLI v2:
+
+```bash
+aws amplifygen3 local run   # Postgres, auth and Data API; applies migrations/
+npm run test:policies       # RLS tests as anon and authenticated
+aws amplifygen3 local stop
+```
+
 ## Status
 
 | Stage | Name | State |

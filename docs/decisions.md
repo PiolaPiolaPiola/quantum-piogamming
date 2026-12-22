@@ -36,6 +36,10 @@ Each decision has a status. Changing an approved decision needs a new entry that
 - **D-22 · Amplify Gen 3 (approved):** the hackathon refers to "the new AWS Amplify". Gen 3 is the current generation, with PostgreSQL, RLS and a free Basic plan. Replaces Gen 2 in ADR-003. Verify with the `aws-amplify` skill in S0.3.
 - **D-23 · Validation in two layers (approved):** Zod in the client for feedback, and database constraints plus the Postgres function as the authority (ADR-009).
 
+- **D-24 · Owner ids are text (approved by agent, S0.2):** Amplify Gen 3 `auth.uid()` returns `text`, and comparing it with a `uuid` column fails. Every `owner_id` is `text not null default auth.uid()`.
+- **D-25 · Backend files at the repo root (approved by agent, S0.2):** `amplify.jsonc` and `migrations/` sit at the root, where `aws amplifygen3 local` reads them. Replaces the `amplify/` folder in the layout.
+- **D-26 · Dependencies added in Stage 0:** Vite, TypeScript, ESLint (`@eslint/js`, `typescript-eslint`) and Vitest (S0.1). The Amplify Gen 3 client SDK (`@aws-amplifygen3/backend-client-js`, `auth-js`, `postgrest-js`, `db-js`), installed by `aws amplifygen3 local init` (S0.2). `@types/node` for test and script tooling (S0.2).
+
 ## Documentation
 - **D-19 · README is derived, never separate (approved):** the README gathers facts from `docs/`. Any change to features, architecture, contracts or costs updates the README in the same commit. See the `docs-sync` skill.
 

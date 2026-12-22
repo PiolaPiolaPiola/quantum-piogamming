@@ -4,8 +4,9 @@ Work top to bottom. Mark `[x]` with date and commit hash. `HUMAN` items are not 
 Deadline for projects: 15 January 2027.
 
 ## Stage 0 · Foundations (stage/0-foundations)
-- [x] S0.1 Repo with Vite, TypeScript, ESLint, Vitest. `npm run verify` runs typecheck, lint and tests. Done 2026-12-22.
+- [x] S0.1 Repo with Vite, TypeScript, ESLint, Vitest. `npm run verify` runs typecheck, lint and tests. Done 2026-12-22, `22d29c9`.
 - [ ] S0.2 Amplify Gen 3 project: `amplify.jsonc`, Auth, migrations for `user_profiles`, `knowledge_nodes`, `learning_events`, `journal_entries` with RLS on every table. Each RLS policy has a test as `anon` and as `authenticated`. Local stack runs.
+  - BLOCKED (2026-12-22): `aws amplifygen3 local run` cannot pull the local backend image from `public.ecr.aws/k2e6k2x7/local` (HTTP 429, then "Data limit exceeded" for anonymous pulls from this network). Authenticated pulls need AWS credentials, which this run must not use. Migrations, `amplify.jsonc` and the policy tests are committed; the migrations and policies were checked on plain PostgreSQL 17 with a stand-in `auth.uid()`. Pending: run `aws amplifygen3 local run` and `npm run test:policies` on a machine that can pull the image.
 - [ ] S0.3 Install the Amplify skill in the AWS Agent Toolkit and use it for S0.2. Confirm the skill scaffolds Gen 3. Save proof in `docs/hackathon.md` (command output or screenshot path). Required by the hackathon.
 - [ ] S0.4 `domain/`: `KnowledgeNode` types, status thresholds in `progression.config.ts`. Unit tests.
 - [ ] S0.5 `record_learning_event` Postgres function with the rules in `contracts.md`, plus the matching Zod schema in the client. Tests: idempotency, unknown types rejected, RLS blocks other owners, and a contract test that the Zod rules and SQL constraints match (ADR-009).
