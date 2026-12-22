@@ -88,4 +88,8 @@ Full checklist: [docs/checklist.md](docs/checklist.md).
 
 ## Hackathon
 
-Amplify Your Ideas, submission deadline 15 January 2027. Requirements and proofs: [docs/hackathon.md](docs/hackathon.md).
+Amplify Your Ideas, submission deadline 15 January 2027. Category: `#social-good`. Requirements and proofs: [docs/hackathon.md](docs/hackathon.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

@@ -9,7 +9,9 @@ Source: AWS Builder Center page for the hackathon. Deadline for projects: 15 Jan
 4. **GitHub repo:** app code and README. The README must let someone else run the code.
 5. **Demo video:** under 3 minutes. Link: `TODO`
 6. **Article:** 500+ words. Covers the overview, why it matters, the problem, an "aha" moment, a tip or community resource, what was learned, what would be done differently, and what the app costs to run. Link: `TODO`
-7. **Category tag:** one of `#workplace-efficiency`, `#daily-life-enhancement`, `#commercial-potential`, `#social-good`, `#personal-expression`. Choice: `TODO`
+7. **Category tag:** one of `#workplace-efficiency`, `#daily-life-enhancement`, `#commercial-potential`, `#social-good`, `#personal-expression`. Choice: `#social-good`.
+9. **Public repository with an OSI-approved license:** MIT (`LICENSE`). Status: public as of the commit that adds the license.
+10. **Builder Center registration:** owner clicked "+ Join" on the hackathon page. Status: done (owner).
 8. **Original work:** not published before.
 
 ## Scoring (25% each)
