@@ -1,0 +1,91 @@
+# Quantum Piogamming
+
+A pixel-art web game where you learn quantum programming by walking through the history of quantum computing with Piola, a little chick guide. Every concept you learn lights up a node in your **Vault**, a neural map of your own knowledge that you can inspect and export as Markdown for Obsidian or Notion.
+
+> **Status:** MVP in development for the AWS Amplify Hackathon.
+> Items marked `[ROADMAP]` are planned and not built yet.
+
+## Why it is different
+
+- **Glass-box memory.** Every node lights up because of an explicit learning event you can trace: you solved this challenge, this node moves forward. No hidden similarity magic.
+- **History as the storyline.** Four acts follow the real order of the discoveries: Vienna and Copenhagen (superposition and measurement), Bletchley Park (classical computing and Turing), the birth of the quantum idea (Feynman, Deutsch, Shor, Grover) and today's cryogenic labs (qubits, noise, AWS Braket).
+- **Your knowledge leaves the game.** The exporter writes the Vault as a folder tree of Markdown files with wikilinks and YAML frontmatter.
+- **Real code behind every concept.** The read-only Code Inspector shows the game code that implements each quantum rule.
+- **Built to grow.** Acts are data files. Adding an era means adding a file, not rewriting the game.
+
+## What the MVP includes
+
+- Top-down movement through a town that is the hub of the story.
+- Four acts, each with its guide scientists, a challenge and a side quest.
+- The Schrödinger box side quest, with a labeled 50/50 outcome.
+- The Vault with nodes that update through learning events and a synapse animation.
+- A journal (bitácora) linked to the same nodes.
+- Markdown exporter.
+- Spanish text with an English locale.
+
+## Roadmap
+
+- `[NICE]` Focus music per era, with mute and volume.
+- `[NICE]` Adaptive tutor with Amazon Bedrock. Personalized analogies based on the four interests chosen by the player.
+- `[NICE]` Semantic search with multilingual embeddings in the Vault.
+- `[NICE]` Custom commands in the `/comandos` console.
+- `[ROADMAP]` Post-quantum cryptography era (for example Kyber and Dilithium).
+- `[ROADMAP]` Notion and Obsidian sync through MCP.
+- `[ROADMAP]` Community solutions chat.
+- `[ROADMAP]` Concept trailer.
+
+## Architecture
+
+| Layer | Service | Use |
+|---|---|---|
+| Frontend | Phaser 3, TypeScript, Vite | Game, UI, Vault view |
+| Hosting and CI/CD | AWS Amplify Hosting | Deploys from GitHub on the free tier |
+| Auth | Amazon Cognito (Amplify Auth) | Player accounts |
+| Data | AWS AppSync and DynamoDB (Amplify Data) | Profile, nodes, events, journal. Owner-only access |
+| Logic | AWS Lambda | `recordLearningEvent`: validates and updates nodes |
+| Quantum | Amazon Braket SDK | Verification of circuits in Act 4 with the local simulator |
+
+Details and decisions are in [docs/architecture.md](docs/architecture.md) and [docs/decisions.md](docs/decisions.md).
+
+## How learning works
+
+1. You solve a challenge, finish a side quest, help an NPC or write a journal entry.
+2. The game sends one `LearningEvent` to `recordLearningEvent`.
+3. The backend checks the event, avoids double counting, and updates the node's evidence and status.
+4. The Vault animates the change.
+
+Event and node contracts are in [docs/contracts.md](docs/contracts.md).
+
+## Security
+
+- Owner-only access on every data table.
+- No secrets in the frontend.
+- Lambda roles with least privilege.
+- Input validated with Zod. No `eval()` and no dynamic code execution.
+- The exporter sanitizes file names and blocks path traversal and `javascript:` links.
+- Learning text stored by the user is treated as data, never as instructions to an AI.
+
+## Cost to run
+
+Pending. Measured from Stage 3 and recorded in [docs/hackathon.md](docs/hackathon.md).
+
+## How to run
+
+Pending. Added when the repository skeleton is in place (Stage 0).
+
+## Status
+
+| Stage | Name | State |
+|---|---|---|
+| 0 | Foundations | Not started |
+| 1 | Walk | Not started |
+| 2 | First challenge | Not started |
+| 3 | Vault and export | Not started |
+| 4 | Acts 2 to 4 | Not started |
+| 5 | Polish and submission | Not started |
+
+Full checklist: [docs/checklist.md](docs/checklist.md).
+
+## Hackathon
+
+Amplify Your Ideas, submission deadline 15 January 2027. Requirements and proofs: [docs/hackathon.md](docs/hackathon.md).
