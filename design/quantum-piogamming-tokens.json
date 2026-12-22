@@ -1,0 +1,97 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "project": "Quantum Piogamming",
+    "version": "1.1.0",
+    "description": "Design tokens (Quantum UI, paletas por acto, tipografía y assets) para lectura directa por Devin y Claude Code. Fuente única de verdad para colores.",
+    "changelog": [
+      "Actos renumerados al orden acordado: era1 = Viena (1925-1935), era2 = Bletchley (1936-1945), era3 = Nace la idea cuántica (1981-1996), era4 = Laboratorio criogénico (2016-2026).",
+      "Agregado hub_autumn_town (pueblo de Piola) tomado de la hoja de referencia.",
+      "Agregado era3_quantum_idea_1980s. Sus valores son PROPUESTOS y están marcados con status: proposed hasta aprobarlos.",
+      "Namespace de assets ampliado a hub y era4."
+    ]
+  },
+  "color": {
+    "quantumUI": {
+      "bgAbyss": { "value": "#0B0C14", "alpha": 0.88, "css": "rgba(11, 12, 20, 0.88)", "role": "Superficie principal translúcida (HUD, modales, consola)" },
+      "bgPanel": { "value": "#121626", "alpha": 0.92, "css": "rgba(18, 22, 38, 0.92)", "role": "Paneles secundarios (Vault, Bitácora, Lupita)" },
+      "gridLine": { "value": "#14223C", "alpha": 0.6, "css": "rgba(20, 34, 60, 0.60)", "role": "Líneas de rejilla y circuitos de fondo" },
+      "cyan": { "value": "#00F0FF", "role": "Qubit, Superposición, Acción primaria" },
+      "violet": { "value": "#B800FF", "role": "Entrelazamiento, Vault, IA Adaptativa" },
+      "gold": { "value": "#FFD700", "role": "Recompensas, Halo de Side Quests, XP, botón Explicar con mis gustos" },
+      "danger": { "value": "#FF2E63", "role": "Error, decoherencia, colapso fallido" },
+      "textMain": { "value": "#E6F1FF", "role": "Texto principal de alta legibilidad" },
+      "textMuted": { "value": "#8FA3BF", "role": "Texto secundario y etiquetas" }
+    },
+    "eras": {
+      "era1_vienna_1920s": {
+        "status": "approved",
+        "academicBurgundy": { "value": "#6E2639" },
+        "slateBlue": { "value": "#4A6178" },
+        "polishedMarble": { "value": "#D9D6CE" },
+        "chalkboardGreen": { "value": "#2F4F3E" },
+        "vellumCream": { "value": "#EAE0CC" }
+      },
+      "era2_bletchley_1940s": {
+        "status": "approved",
+        "brickRed": { "value": "#6B2D26" },
+        "autumnOak": { "value": "#7A4B2A" },
+        "cobblestoneGrey": { "value": "#5C6066" },
+        "oliveGreen": { "value": "#5B6448" },
+        "vintageAmber": { "value": "#D4882A" },
+        "trenchBeige": { "value": "#C8B392" }
+      },
+      "era3_quantum_idea_1980s": {
+        "status": "proposed",
+        "lectureWalnut": { "value": "#5A3E2B", "role": "Mobiliario del aula de conferencias" },
+        "chalkWhite": { "value": "#E8E6DF", "role": "Pizarrón y diagramas de circuito" },
+        "phosphorGreen": { "value": "#7CFC9A", "role": "Terminales y trazos de circuito de la época" },
+        "steelGrey": { "value": "#6B727A", "role": "Equipo de laboratorio y marcos" }
+      },
+      "era4_cryo_2026": {
+        "status": "approved",
+        "brushedMetal": { "value": "#8A96A3" },
+        "cryoCyanGlow": { "value": "#00D4FF" },
+        "laserViolet": { "value": "#9D00FF" },
+        "goldWiring": { "value": "#E6B800" },
+        "darkVoid": { "value": "#0D101B" }
+      },
+      "hub_autumn_town": {
+        "status": "proposed",
+        "autumnLeafOrange": { "value": "#D9822B", "role": "Follaje del pueblo" },
+        "autumnLeafGold": { "value": "#E8B33C", "role": "Hojas en el suelo y luz cálida" },
+        "lampAmber": { "value": "#FFB84D", "role": "Faroles" },
+        "cobblestoneDark": { "value": "#4F5257", "role": "Adoquines y calles" }
+      }
+    },
+    "commonEntities": {
+      "piolaYellow": { "value": "#FFD93D" },
+      "piolaOutline": { "value": "#D98200" },
+      "schrodingerCardboard": { "value": "#B88A5A" },
+      "schrodingerHalo": { "value": "#FFD700" }
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "'Press Start 2P', 'Silkscreen', monospace",
+      "usage": "Títulos, HUD, botones y badges cortos"
+    },
+    "body": {
+      "family": "'JetBrains Mono', 'Fira Code', monospace",
+      "usage": "Diálogos, Vault, bitácora y fragmentos de código en la Lupita"
+    }
+  },
+  "assets": {
+    "tileSizePx": 32,
+    "basePixelScale": 2,
+    "rendering": "pixelated",
+    "namingPattern": "{hub|era1|era2|era3|era4|common}_{tipo}_{nombre}.png",
+    "examples": [
+      "common_npc_piola.png",
+      "era1_npc_schrodinger.png",
+      "era2_npc_turing.png",
+      "era4_npc_researcher.png",
+      "hub_prop_schrodinger_box.png"
+    ]
+  }
+}
