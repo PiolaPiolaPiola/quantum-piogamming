@@ -1,0 +1,69 @@
+# Checklist
+
+Work top to bottom. Mark `[x]` with date and commit hash. `HUMAN` items are not for the AI.
+Deadline for projects: 15 January 2027.
+
+## Stage 0 · Foundations (stage/0-foundations)
+- [ ] S0.1 Repo with Vite, TypeScript, ESLint, Vitest. `npm run verify` runs typecheck, lint and tests.
+- [ ] S0.2 Amplify Gen 2 project in `amplify/`: Auth (Cognito), Data models `UserProfile`, `KnowledgeNode`, `LearningEvent`, `JournalEntry`, all with `allow.owner()`. Sandbox deploys.
+- [ ] S0.3 Install the Amplify skill in the AWS Agent Toolkit and use it for S0.2. Save proof in `docs/hackathon.md` (command output or screenshot path). Required by the hackathon.
+- [ ] S0.4 `domain/`: `KnowledgeNode` types, status thresholds in `progression.config.ts`. Unit tests.
+- [ ] S0.5 `recordLearningEvent` use case with idempotency, plus Lambda handler with Zod. Unit tests for every rule in `contracts.md`.
+- [ ] S0.6 i18n setup with `locales/es.json` and `locales/en.json`. A test fails if the two files have different keys.
+- [ ] S0.7 Design tokens loaded from `design/quantum-piogamming-tokens.json` into CSS variables.
+- [ ] S0.8 `npm run docs:check` script: fails if the README status table does not match `docs/checklist.md`. Add it to `npm run verify`.
+- [ ] S0.9 ESLint import rules that enforce the layers (domain imports nothing from application, infrastructure or presentation).
+- [ ] S0.10 Copy `AGENTS.md`, `CLAUDE.md`, `docs/` and `.claude/skills/` into the repo. Confirm the Devin session reads `AGENTS.md` and reports the rules back in 5 lines.
+
+**Gate 0:** `npm run verify` passes. Amplify sandbox deploys. Proof file exists.
+
+## Stage 1 · Walk (stage/1-walk)
+- [ ] S1.1 Phaser boot scene that loads a 32 px placeholder tileset.
+- [ ] S1.2 Hub map in Tiled JSON with collision layer.
+- [ ] S1.3 Player movement with arrow keys in four directions.
+- [ ] S1.4 Interactable objects show a `!` bubble when the player is near.
+- [ ] S1.5 `DialogBox` component: typewriter effect, text from i18n keys, Piola portrait.
+- [ ] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`.
+
+**Gate 1:** the player can walk the hub and finish the intro dialog.
+
+## Stage 2 · First challenge (stage/2-first-challenge)
+- [ ] S2.1 `domain/quantum/`: statevector simulator for 1–3 qubits with H, X, Z, CNOT. Tests for H·H = I.
+- [ ] S2.2 Schrödinger box side quest. `isQuantumRandom: true` produces a 50/50 result and labels it in the UI.
+- [ ] S2.3 Coin challenge (Act 1): apply H twice and check the qubit returns to |0⟩.
+- [ ] S2.4 Challenge success calls `recordLearningEvent` and updates the node.
+
+**Gate 2:** a player finishes the coin challenge and the superposition node changes.
+
+## Stage 3 · Vault and export (stage/3-vault-export)
+- [ ] S3.1 `VaultPanel` reads the owner's `KnowledgeNode` list.
+- [ ] S3.2 `VaultGraph` view. Synapse animation (1–1.5 s) when a node changes.
+- [ ] S3.3 `CodeInspector` (read-only) shows the code that implements a concept.
+- [ ] S3.4 `JournalEntry` (bitácora). Saving calls `recordLearningEvent` with `journal_saved`.
+- [ ] S3.5 Markdown exporter in `application/export/`: folders, wikilinks, YAML frontmatter. Tests that path traversal (`../`) and `javascript:` links are blocked.
+- [ ] S3.6 Deploy to Amplify Hosting. Record the live URL in `docs/hackathon.md`.
+
+**Gate 3:** the live URL works. The export opens in Obsidian.
+
+## Stage 4 · Acts 2–4 by template (stage/4-acts)
+- [ ] S4.1 Act template loader with Zod validation.
+- [ ] S4.2 Act 1 Vienna rebuilt from the template. It is the reference for the rest.
+- [ ] S4.3 Act 2 Bletchley: narrated, with one optional classical logic challenge.
+- [ ] S4.4 Act 3 Quantum idea: circuit builder with H, X, CNOT. Grover challenge with 4 items and one iteration.
+- [ ] S4.5 Act 4 Cryo lab: Bell state challenge. Verification Lambda with Braket `LocalSimulator`. Blocked until ADR-004 Python runtime is confirmed. Add a test that the browser simulator and `LocalSimulator` agree.
+- [ ] S4.6 Final portal, Coming Soon.
+
+**Gate 4:** all four acts are playable from the act files.
+
+## Stage 5 · Polish and submission (stage/5-polish)
+- [ ] S5.1 One focus music track with mute and volume. Confirm the license is kept.
+- [ ] S5.2 Check layouts at 1280×720 and 375 px.
+- [ ] S5.3 README in English: how to run, architecture, AWS services, cost estimate. Passes `docs:check`.
+- [ ] S5.4 Article in English, 500+ words. Covers the problem, the "aha" moment, what was learned, and what the app costs to run.
+- [ ] S5.5 HUMAN: record the demo video, under 3 minutes.
+- [ ] S5.6 HUMAN: choose the category tag and submit before 15 January 2027.
+
+## Stage 6 · Nice to have (only if all gates pass)
+- [ ] S6.1 Tutor with Bedrock, behind a feature flag, with cached analogies.
+- [ ] S6.2 Custom commands in `/comandos`.
+- [ ] S6.3 Semantic search (ADR-006).

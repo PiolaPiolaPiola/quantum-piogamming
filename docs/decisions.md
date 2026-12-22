@@ -1,0 +1,41 @@
+# Decisions
+
+Each decision has a status. Changing an approved decision needs a new entry that supersedes it.
+
+## Story and acts
+- **D-01 · Act order (approved):** 1 Vienna and Copenhagen (1925–1935), 2 Bletchley Park (1936–1945, narrated interlude), 3 The quantum idea (1981–1996), 4 Cryogenic lab (2016–2026), then the final portal.
+- **D-02 · Historical accuracy (approved):** Enigma was not a quantum computer. Turing is presented as the foundation of classical computing. The bridge to quantum is Deutsch (1985).
+- **D-03 · Ada Lovelace (approved):** presented as a 19th-century figure, not a 1940s one.
+
+## Mechanics
+- **D-04 · Superposition challenge (approved):** a spinning coin. The player applies H twice and checks that the qubit returns to |0⟩. This shows interference, which a classical coin cannot do.
+- **D-05 · Entangled twins (approved):** used only for entanglement, in Act 4. Twins suggest a hidden state, so they are not used for superposition.
+- **D-06 · Schrödinger box (approved):** `isQuantumRandom: true`, 50/50 result, labeled in the UI.
+- **D-07 · Acts are data (approved):** each act is a JSON file validated with Zod. Adding an act means adding a file, not code.
+
+## Knowledge model
+- **D-08 · Single writer (approved):** `recordLearningEvent` is the only way to change node status. Journal entries use the same path.
+- **D-09 · Explicit links only (approved):** nodes link only through explicit events. Similarity suggestions are out of MVP.
+- **D-10 · Embeddings (approved as option A):** not in MVP. `embedding` and `sourceText` are reserved as optional fields. Consider in Stage 6 (ADR-006).
+- **D-11 · Exporter in MVP (approved):** Markdown with wikilinks and YAML frontmatter. It is the main differentiator.
+
+## Scope
+- **D-12 · Music (approved):** one global focus track with mute and volume in MVP. Per-era tracks only if time allows. Licenses must be kept.
+- **D-13 · Tutor analogies (approved):** fixed texts in MVP. Bedrock tutor is Stage 6.
+- **D-14 · Custom commands (approved):** last, Stage 6.
+
+## Technology
+- **D-15 · Quantum SDK (approved by owner):** Amazon Braket only. Qiskit is not used in the MVP. The Python dependency is handled in ADR-004.
+- **D-16 · Engine (proposed):** Phaser 3 with TypeScript and Vite (ADR-001).
+- **D-17 · Hosting (proposed):** Amplify Hosting on the free tier (ADR-002).
+
+## Language
+- **D-18 · Code in English, player text in Spanish with English locale (proposed):** see `docs/conventions.md`.
+
+## Documentation
+- **D-19 · README is derived, never separate (approved):** the README gathers facts from `docs/`. Any change to features, architecture, contracts or costs updates the README in the same commit. See the `docs-sync` skill.
+
+## Open points
+- Confirm the Amplify runtime for the Python Braket Lambda (ADR-004).
+- Confirm the license of the focus music track.
+- Validate the project's novelty against existing tools before the README claims it.

@@ -1,0 +1,33 @@
+# Hackathon requirements (Amplify Your Ideas)
+
+Source: AWS Builder Center page for the hackathon. Deadline for projects: 15 January 2027.
+
+## Required submission items
+1. **Agent Toolkit proof:** the Amplify skill installed in the AWS Agent Toolkit and used to build the app. Proof: `TODO`
+2. **Amplify deployment:** web app on AWS Amplify, on the free tier. URL: `TODO`
+3. **Live app:** public URL that works during judging. Apps that are not live do not move on.
+4. **GitHub repo:** app code and README. The README must let someone else run the code.
+5. **Demo video:** under 3 minutes. Link: `TODO`
+6. **Article:** 500+ words. Covers the overview, why it matters, the problem, an "aha" moment, a tip or community resource, what was learned, what would be done differently, and what the app costs to run. Link: `TODO`
+7. **Category tag:** one of `#workplace-efficiency`, `#daily-life-enhancement`, `#commercial-potential`, `#social-good`, `#personal-expression`. Choice: `TODO`
+8. **Original work:** not published before.
+
+## Scoring (25% each)
+- **Technical innovation and originality:** how fresh the idea is and how creatively it uses Amplify and other AWS services.
+- **Craft and execution:** clean responsive UI, error handling, organized repo, README that lets someone run the code.
+- **Usefulness and impact:** solves a real problem for a named user.
+- **Creativity and storytelling:** the article and demo explain the idea, the build and what was learned.
+
+## Timeline
+- Launch: 7 December 2026
+- Projects due: 15 January 2027
+- Gate 1 (AI + human scoring): week of 18 January
+- Gate 2 (human judging): week of 25 January
+- Finalist revisions: week of 1 February (one week to refine)
+- Gate 3 (human judging): week of 8 February
+- Winners announced: week of 22 February
+
+## Notes for this project
+- Category candidates: `#personal-expression` or `#social-good` (measurable learning outcomes).
+- Keep the Agent Toolkit proof updated from Stage 0. Do not leave it for the end.
+- The article's "what the app costs to run" needs real numbers. Track them from Stage 3.
