@@ -3,7 +3,8 @@
 Reads the full-size generated images in design/frames/, removes the background
 from character and prop sprites, downscales everything to the 32 px pixel grid
 with nearest-neighbour resampling and writes the results with the same file
-names to design/sprites/. Run it again whenever a frame changes:
+names to design/sprites/, plus design/sprites/contact-sheet.png to review them
+all in one image. Run it again whenever a frame changes:
 
     python scripts/prepare-sprites.py
 """
@@ -15,7 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = REPO_ROOT / "design" / "frames"
@@ -40,6 +41,16 @@ MIN_FIGURE_SHARE = 0.05
 STRAY_MARK_MAX_THICKNESS = 20
 STRAY_MARK_WORK_SCALE = 4
 
+CONTACT_SHEET_NAME = "contact-sheet.png"
+CONTACT_SHEET_WIDTH = 1600
+# Zoom small sprites up to about this height so they are easy to inspect.
+CONTACT_SHEET_ROW_PX = 192
+CHECKER_PX = 8
+CHECKER_COLORS = ((200, 200, 200, 255), (150, 150, 150, 255))
+SHEET_BACKGROUND = (32, 32, 40, 255)
+LABEL_COLOR = (235, 235, 235, 255)
+LABEL_HEIGHT = 18
+GAP = 12
 
 
 @dataclass
@@ -216,13 +227,57 @@ def prepare_all(source: Path, output: Path) -> list[Sprite]:
     return sprites
 
 
+def checkerboard(size: tuple[int, int]) -> Image.Image:
+    """Grey checks behind each sprite make its transparency visible."""
+    board = Image.new("RGBA", size, CHECKER_COLORS[0])
+    draw = ImageDraw.Draw(board)
+    for y in range(0, size[1], CHECKER_PX):
+        for x in range(0, size[0], CHECKER_PX):
+            if (x // CHECKER_PX + y // CHECKER_PX) % 2:
+                draw.rectangle((x, y, x + CHECKER_PX - 1, y + CHECKER_PX - 1), CHECKER_COLORS[1])
+    return board
+
+
+def build_contact_sheet(sprites: list[Sprite]) -> Image.Image:
+    """Lay every sprite out in reading order, zoomed so pixels stay crisp."""
+    font = ImageFont.load_default(size=12)
+    tiles = []
+    for sprite in sprites:
+        zoom = max(1, CONTACT_SHEET_ROW_PX // sprite.image.height)
+        zoomed = sprite.image.resize(
+            (sprite.image.width * zoom, sprite.image.height * zoom), Image.Resampling.NEAREST
+        )
+        label = f"{sprite.name} {sprite.image.width}x{sprite.image.height}"
+        if sprite.note:
+            label += f" ({sprite.note})"
+        width = max(zoomed.width, round(font.getlength(label)))
+        tile = Image.new("RGBA", (width, zoomed.height + LABEL_HEIGHT), SHEET_BACKGROUND)
+        ImageDraw.Draw(tile).text((0, 2), label, font=font, fill=LABEL_COLOR)
+        backdrop = checkerboard(zoomed.size)
+        backdrop.alpha_composite(zoomed)
+        tile.paste(backdrop, (0, LABEL_HEIGHT))
+        tiles.append(tile)
+
+    positions, x, y, row_height = [], GAP, GAP, 0
+    for tile in tiles:
+        if x > GAP and x + tile.width + GAP > CONTACT_SHEET_WIDTH:
+            x, y, row_height = GAP, y + row_height + GAP, 0
+        positions.append((x, y))
+        x += tile.width + GAP
+        row_height = max(row_height, tile.height)
+    sheet = Image.new("RGBA", (CONTACT_SHEET_WIDTH, y + row_height + GAP), SHEET_BACKGROUND)
+    for tile, position in zip(tiles, positions):
+        sheet.paste(tile, position)
+    return sheet
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    prepare_all(args.source, args.output)
+    sprites = prepare_all(args.source, args.output)
+    build_contact_sheet(sprites).save(args.output / CONTACT_SHEET_NAME, optimize=True)
 
 
 if __name__ == "__main__":
