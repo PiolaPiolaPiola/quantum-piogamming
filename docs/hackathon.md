@@ -32,4 +32,5 @@ Source: AWS Builder Center page for the hackathon. Deadline for projects: 15 Jan
 ## Notes for this project
 - Category candidates: `#personal-expression` or `#social-good` (measurable learning outcomes).
 - Keep the Agent Toolkit proof updated from Stage 0. Do not leave it for the end.
+- Backend generation: Amplify Gen 3, as decided in D-22. The Agent Toolkit proof must show the skill scaffolding Gen 3 (S0.3).
 - The article's "what the app costs to run" needs real numbers. Track them from Stage 3.

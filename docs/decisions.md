@@ -14,7 +14,7 @@ Each decision has a status. Changing an approved decision needs a new entry that
 - **D-07 · Acts are data (approved):** each act is a JSON file validated with Zod. Adding an act means adding a file, not code.
 
 ## Knowledge model
-- **D-08 · Single writer (approved):** `recordLearningEvent` is the only way to change node status. Journal entries use the same path.
+- **D-08 · Single writer (approved):** `record_learning_event` (Postgres function) is the only way to change node status. Journal entries use the same path.
 - **D-09 · Explicit links only (approved):** nodes link only through explicit events. Similarity suggestions are out of MVP.
 - **D-10 · Embeddings (approved as option A):** not in MVP. `embedding` and `sourceText` are reserved as optional fields. Consider in Stage 6 (ADR-006).
 - **D-11 · Exporter in MVP (approved):** Markdown with wikilinks and YAML frontmatter. It is the main differentiator.
@@ -33,6 +33,8 @@ Each decision has a status. Changing an approved decision needs a new entry that
 - **D-18 · Code in English, player text in Spanish with English locale (approved):** see `docs/conventions.md`.
 - **D-20 · i18n library: i18next (approved):** wrapped in a `t()` adapter (ADR-007).
 - **D-21 · Amazon Ergo not used (approved):** it is not needed for a game backend. Not evaluated further.
+- **D-22 · Amplify Gen 3 (approved):** the hackathon refers to "the new AWS Amplify". Gen 3 is the current generation, with PostgreSQL, RLS and a free Basic plan. Replaces Gen 2 in ADR-003. Verify with the `aws-amplify` skill in S0.3.
+- **D-23 · Validation in two layers (approved):** Zod in the client for feedback, and database constraints plus the Postgres function as the authority (ADR-009).
 
 ## Documentation
 - **D-19 · README is derived, never separate (approved):** the README gathers facts from `docs/`. Any change to features, architecture, contracts or costs updates the README in the same commit. See the `docs-sync` skill.

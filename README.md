@@ -40,9 +40,9 @@ A pixel-art web game where you learn quantum programming by walking through the 
 |---|---|---|
 | Frontend | Phaser 3, TypeScript, Vite | Game, UI, Vault view |
 | Hosting and CI/CD | AWS Amplify Hosting | Deploys from GitHub on the free tier |
-| Auth | Amazon Cognito (Amplify Auth) | Player accounts |
-| Data | AWS AppSync and DynamoDB (Amplify Data) | Profile, nodes, events, journal. Owner-only access |
-| Logic | AWS Lambda | `recordLearningEvent`: validates and updates nodes |
+| Backend | AWS Amplify Gen 3 | Managed PostgreSQL, sign-in, auto-generated Data API |
+| Access control | PostgreSQL row-level security | Each player reads and writes only their own rows |
+| Logic | Postgres function `record_learning_event` | Validates and updates nodes, with the same rules as the client |
 | Quantum | Amazon Braket SDK | Verification of circuits in Act 4 with the local simulator |
 
 Details and decisions are in [docs/architecture.md](docs/architecture.md) and [docs/decisions.md](docs/decisions.md).
@@ -88,7 +88,7 @@ Full checklist: [docs/checklist.md](docs/checklist.md).
 
 ## Hackathon
 
-Amplify Your Ideas, submission deadline 15 January 2027. Category: `#social-good`. Requirements and proofs: [docs/hackathon.md](docs/hackathon.md).
+Amplify Your Ideas, submission deadline 15 January 2027. Category: `#social-good`. Built on the new AWS Amplify (Gen 3). Requirements and proofs: [docs/hackathon.md](docs/hackathon.md).
 
 ## License
 

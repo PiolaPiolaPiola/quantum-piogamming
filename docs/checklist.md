@@ -5,10 +5,10 @@ Deadline for projects: 15 January 2027.
 
 ## Stage 0 · Foundations (stage/0-foundations)
 - [ ] S0.1 Repo with Vite, TypeScript, ESLint, Vitest. `npm run verify` runs typecheck, lint and tests.
-- [ ] S0.2 Amplify Gen 2 project in `amplify/`: Auth (Cognito), Data models `UserProfile`, `KnowledgeNode`, `LearningEvent`, `JournalEntry`, all with `allow.owner()`. Sandbox deploys.
-- [ ] S0.3 Install the Amplify skill in the AWS Agent Toolkit and use it for S0.2. Save proof in `docs/hackathon.md` (command output or screenshot path). Required by the hackathon.
+- [ ] S0.2 Amplify Gen 3 project: `amplify.jsonc`, Auth, migrations for `user_profiles`, `knowledge_nodes`, `learning_events`, `journal_entries` with RLS on every table. Each RLS policy has a test as `anon` and as `authenticated`. Local stack runs.
+- [ ] S0.3 Install the Amplify skill in the AWS Agent Toolkit and use it for S0.2. Confirm the skill scaffolds Gen 3. Save proof in `docs/hackathon.md` (command output or screenshot path). Required by the hackathon.
 - [ ] S0.4 `domain/`: `KnowledgeNode` types, status thresholds in `progression.config.ts`. Unit tests.
-- [ ] S0.5 `recordLearningEvent` use case with idempotency, plus Lambda handler with Zod. Unit tests for every rule in `contracts.md`.
+- [ ] S0.5 `record_learning_event` Postgres function with the rules in `contracts.md`, plus the matching Zod schema in the client. Tests: idempotency, unknown types rejected, RLS blocks other owners, and a contract test that the Zod rules and SQL constraints match (ADR-009).
 - [ ] S0.6 i18n setup with `locales/es.json` and `locales/en.json`. A test fails if the two files have different keys.
 - [ ] S0.7 Design tokens loaded from `design/quantum-piogamming-tokens.json` into CSS variables.
 - [ ] S0.8 `npm run docs:check` script: fails if the README status table does not match `docs/checklist.md`. Add it to `npm run verify`.
