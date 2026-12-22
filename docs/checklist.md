@@ -9,7 +9,7 @@ Deadline for projects: 15 January 2027.
   - BLOCKED (2026-12-22): `aws amplifygen3 local run` cannot pull the local backend image from `public.ecr.aws/k2e6k2x7/local` (HTTP 429, then "Data limit exceeded" for anonymous pulls from this network). Authenticated pulls need AWS credentials, which this run must not use. Migrations, `amplify.jsonc` and the policy tests are committed; the migrations and policies were checked on plain PostgreSQL 17 with a stand-in `auth.uid()`. Pending: run `aws amplifygen3 local run` and `npm run test:policies` on a machine that can pull the image. Work committed in `09be28c`.
 - [ ] S0.3 Install the Amplify skill in the AWS Agent Toolkit and use it for S0.2. Confirm the skill scaffolds Gen 3. Save proof in `docs/hackathon.md` (command output or screenshot path). Required by the hackathon.
   - WAITING FOR THE OWNER (2026-12-22): owner-only item. The agent did not install the Agent Toolkit skill; the owner runs `aws agent-toolkit add-skill --skill-name aws-amplify` and saves the proof.
-- [ ] S0.4 `domain/`: `KnowledgeNode` types, status thresholds in `progression.config.ts`. Unit tests.
+- [x] S0.4 `domain/`: `KnowledgeNode` types, status thresholds in `progression.config.ts`. Unit tests. Done 2026-12-22.
 - [ ] S0.5 `record_learning_event` Postgres function with the rules in `contracts.md`, plus the matching Zod schema in the client. Tests: idempotency, unknown types rejected, RLS blocks other owners, and a contract test that the Zod rules and SQL constraints match (ADR-009).
 - [ ] S0.6 i18n setup with `locales/es.json` and `locales/en.json`. A test fails if the two files have different keys.
 - [ ] S0.7 Design tokens loaded from `design/quantum-piogamming-tokens.json` into CSS variables.
