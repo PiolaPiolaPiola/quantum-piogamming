@@ -4,7 +4,7 @@ Work top to bottom. Mark `[x]` with date and commit hash. `HUMAN` items are not 
 Deadline for projects: 15 January 2027.
 
 ## Stage 0 · Foundations (stage/0-foundations)
-- [ ] S0.1 Repo with Vite, TypeScript, ESLint, Vitest. `npm run verify` runs typecheck, lint and tests.
+- [x] S0.1 Repo with Vite, TypeScript, ESLint, Vitest. `npm run verify` runs typecheck, lint and tests. Done 2026-12-22.
 - [ ] S0.2 Amplify Gen 3 project: `amplify.jsonc`, Auth, migrations for `user_profiles`, `knowledge_nodes`, `learning_events`, `journal_entries` with RLS on every table. Each RLS policy has a test as `anon` and as `authenticated`. Local stack runs.
 - [ ] S0.3 Install the Amplify skill in the AWS Agent Toolkit and use it for S0.2. Confirm the skill scaffolds Gen 3. Save proof in `docs/hackathon.md` (command output or screenshot path). Required by the hackathon.
 - [ ] S0.4 `domain/`: `KnowledgeNode` types, status thresholds in `progression.config.ts`. Unit tests.

@@ -71,13 +71,20 @@ Pending. Measured from Stage 3 and recorded in [docs/hackathon.md](docs/hackatho
 
 ## How to run
 
-Pending. Added when the repository skeleton is in place (Stage 0).
+Requires Node.js 22.12 or later.
+
+```bash
+npm install
+npm run dev      # Vite dev server on http://localhost:5173
+npm run verify   # typecheck, lint and unit tests
+npm run build    # production build in dist/
+```
 
 ## Status
 
 | Stage | Name | State |
 |---|---|---|
-| 0 | Foundations | Not started |
+| 0 | Foundations | In progress |
 | 1 | Walk | Not started |
 | 2 | First challenge | Not started |
 | 3 | Vault and export | Not started |
