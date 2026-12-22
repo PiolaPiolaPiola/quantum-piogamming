@@ -46,6 +46,7 @@ Not in MVP. `KnowledgeNode` reserves `embedding` and `sourceText` as optional fi
 If embeddings come in, they must be multilingual, because users may write notes in Spanish or English. Nodes are keyed by `conceptId`, which does not depend on language, so the graph works in both languages.
 
 ## Folder layout
+Layer imports are enforced by `no-restricted-imports` in `eslint.config.js`: `domain/` imports nothing outside itself, `application/` not `infrastructure/` or `presentation/`, `infrastructure/` not `presentation/`.
 ```
 amplify.jsonc       Gen 3 app, deploy and auth config
 migrations/         Gen 3 SQL migrations: tables, RLS policies, Postgres functions
