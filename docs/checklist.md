@@ -13,8 +13,8 @@ Deadline for projects: 15 January 2027.
 - [ ] S0.5 `record_learning_event` Postgres function with the rules in `contracts.md`, plus the matching Zod schema in the client. Tests: idempotency, unknown types rejected, RLS blocks other owners, and a contract test that the Zod rules and SQL constraints match (ADR-009).
   - BLOCKED (2026-12-22): same image pull blocker as S0.2. Zod schema, unit tests and the contract test pass in `npm run verify`. The Data API tests (`tests/policies/record-learning-event.policy.test.ts`: idempotency, unknown types, other owners) are written but not run on the Amplify stack; the function passed the same cases on plain PostgreSQL 17 with a stand-in `auth.uid()`. Work committed in `e39a9aa`.
 - [x] S0.6 i18n setup with `locales/es.json` and `locales/en.json`. A test fails if the two files have different keys. Done 2026-12-22, `0f64973`.
-- [x] S0.7 Design tokens loaded from `design/quantum-piogamming-tokens.json` into CSS variables. Done 2026-12-22.
-- [ ] S0.8 `npm run docs:check` script: fails if the README status table does not match `docs/checklist.md`. Add it to `npm run verify`.
+- [x] S0.7 Design tokens loaded from `design/quantum-piogamming-tokens.json` into CSS variables. Done 2026-12-22, `ad6353f`.
+- [x] S0.8 `npm run docs:check` script: fails if the README status table does not match `docs/checklist.md`. Add it to `npm run verify`. Done 2026-12-22.
 - [ ] S0.9 ESLint import rules that enforce the layers (domain imports nothing from application, infrastructure or presentation).
 - [ ] S0.10 Copy `AGENTS.md`, `CLAUDE.md`, `docs/` and `.claude/skills/` into the repo. Confirm the Devin session reads `AGENTS.md` and reports the rules back in 5 lines.
 

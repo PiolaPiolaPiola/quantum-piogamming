@@ -71,12 +71,13 @@ Pending. Measured from Stage 3 and recorded in [docs/hackathon.md](docs/hackatho
 
 ## How to run
 
-Requires Node.js 22.12 or later.
+Requires Node.js 22.18 or later.
 
 ```bash
 npm install
 npm run dev      # Vite dev server on http://localhost:5173
-npm run verify   # typecheck, lint and unit tests
+npm run verify   # typecheck, lint, unit and contract tests, docs:check
+npm run docs:check  # README status table matches docs/checklist.md
 npm run build    # production build in dist/
 ```
 
