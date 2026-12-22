@@ -11,6 +11,7 @@ Deadline for projects: 15 January 2027.
   - WAITING FOR THE OWNER (2026-12-22): owner-only item. The agent did not install the Agent Toolkit skill; the owner runs `aws agent-toolkit add-skill --skill-name aws-amplify` and saves the proof.
 - [x] S0.4 `domain/`: `KnowledgeNode` types, status thresholds in `progression.config.ts`. Unit tests. Done 2026-12-22.
 - [ ] S0.5 `record_learning_event` Postgres function with the rules in `contracts.md`, plus the matching Zod schema in the client. Tests: idempotency, unknown types rejected, RLS blocks other owners, and a contract test that the Zod rules and SQL constraints match (ADR-009).
+  - BLOCKED (2026-12-22): same image pull blocker as S0.2. Zod schema, unit tests and the contract test pass in `npm run verify`. The Data API tests (`tests/policies/record-learning-event.policy.test.ts`: idempotency, unknown types, other owners) are written but not run on the Amplify stack; the function passed the same cases on plain PostgreSQL 17 with a stand-in `auth.uid()`.
 - [ ] S0.6 i18n setup with `locales/es.json` and `locales/en.json`. A test fails if the two files have different keys.
 - [ ] S0.7 Design tokens loaded from `design/quantum-piogamming-tokens.json` into CSS variables.
 - [ ] S0.8 `npm run docs:check` script: fails if the README status table does not match `docs/checklist.md`. Add it to `npm run verify`.

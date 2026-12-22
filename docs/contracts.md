@@ -59,13 +59,30 @@ Input: `payload jsonb` with `idempotency_key`, `type`, `concept_id`, `source_id`
 1. Reject unknown `type` or `concept_id`, and any field outside the schema.
 2. If `idempotency_key` already exists for the caller, return the current node and do nothing else.
 3. Insert the event. Create the node for `concept_id` if it does not exist, then increment `evidence_count`.
-4. Recompute `status` from the thresholds in `src/domain/progression.config.ts`. The function reads the same values, which are stored in a config table seeded by migration, so there is one source.
+4. Recompute `status` from the thresholds in `src/domain/progression.config.ts`. The function reads the same values from `private.progression_thresholds`, seeded by migration; a contract test keeps both equal.
 5. Return the updated node. The client plays the synapse animation (1–1.5 s) when `status` or `evidence_count` changes.
 
-Granted to `authenticated` only. RLS applies, so a caller can never read or change another owner's rows.
+Granted to `authenticated` only. It runs as `security definer` and scopes every read and write to `auth.uid()`, so a caller can never read or change another owner's rows (D-27). Errors: `42501` when signed out, `22023` for an unknown field, type or concept, `23514` for a length rule.
+
+### Status thresholds (minimum evidence)
+| Status | Evidence |
+|---|---|
+| `seen` | 1 |
+| `practiced` | 3 |
+| `mastered` | 5 |
+
+### Concept catalog
+`concept_id` must be one of these. Source: `src/domain/concept-catalog.ts`, mirrored in `private.concept_catalog`. Add a concept here, in that file and in a new migration.
+
+| Era | Concepts |
+|---|---|
+| 1 | `superposition`, `measurement`, `hadamard`, `interference` |
+| 2 | `classical-bit`, `turing-machine` |
+| 3 | `deutsch-algorithm`, `shor-algorithm`, `grover-search` |
+| 4 | `qubit`, `cnot`, `entanglement`, `decoherence` |
 
 ## Client-side Zod schema
-The Zod schema mirrors the rules above. A test in `tests/contracts/` reads the SQL constraints and fails if a rule exists in one layer and not the other.
+The Zod schema (`src/application/learning-event.schema.ts`) mirrors the rules above. `tests/contracts/learning-event.contract.test.ts` reads the SQL migrations and fails if an enum, pattern, length, threshold or catalog entry differs between the layers.
 
 ## Act template (JSON in `src/domain/acts/`)
 ```json
