@@ -1,0 +1,20 @@
+{
+  "app": {
+    "title": "Quantum Piogamming",
+    "loading": "Cargando..."
+  },
+  "auth": {
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña"
+  },
+  "vault": {
+    "title": "La Bóveda",
+    "status": {
+      "seen": "Visto",
+      "practiced": "Practicado",
+      "mastered": "Dominado"
+    }
+  }
+}

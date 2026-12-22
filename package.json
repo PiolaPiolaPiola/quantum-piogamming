@@ -31,6 +31,7 @@
     "@aws-amplifygen3/backend-client-js": "^1.0.0",
     "@aws-amplifygen3/db-js": "^1.0.0",
     "@aws-amplifygen3/postgrest-js": "^1.0.0",
+    "i18next": "^27.2.16",
     "zod": "^4.6.7"
   }
 }

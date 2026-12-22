@@ -1,0 +1,20 @@
+{
+  "app": {
+    "title": "Quantum Piogamming",
+    "loading": "Loading..."
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "email": "Email",
+    "password": "Password"
+  },
+  "vault": {
+    "title": "The Vault",
+    "status": {
+      "seen": "Seen",
+      "practiced": "Practiced",
+      "mastered": "Mastered"
+    }
+  }
+}
