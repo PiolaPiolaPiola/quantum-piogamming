@@ -1,0 +1,9 @@
+/* Values come from CSS variables set by applyDesignTokens(). No literal colors here. */
+html,
+body {
+  margin: 0;
+  background: var(--color-quantum-ui-bg-abyss);
+  color: var(--color-quantum-ui-text-main);
+  font-family: var(--font-body);
+  image-rendering: var(--image-rendering);
+}

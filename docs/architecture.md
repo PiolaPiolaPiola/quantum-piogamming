@@ -53,7 +53,7 @@ src/
   domain/           pure logic: nodes, events, quantum, acts
   application/      use cases
   infrastructure/   Amplify client, adapters
-  presentation/     Phaser scenes, UI components
+  presentation/     Phaser scenes, UI components, theme/ (design tokens as CSS variables)
   locales/          es.json, en.json
 design/             tokens and asset naming
 docs/               checklist, architecture, contracts, decisions, reports
