@@ -55,8 +55,15 @@ Researcher archetype in a white lab coat with cyan trim. Palette: era4_cryo_2026
 **F13 · hub_gate_portal (final portal, Coming Soon)**
 Stone archway with a glowing gate at the end of the path. A holographic panel with a book icon and a small badge icon, no text. Palette: quantumUI and hub_autumn_town.
 
+## Player avatars (not yet generated)
+The player chooses male or female. Each era needs both, with era-specific clothing: 4 eras × 2 genders = 8 sprites, each with idle and walk frames.
+- Names: `era{1-4}_player_{male|female}_{idle|walk}_{0|1}.png`.
+- Reference: the character sheet, with era numbers corrected.
+
 ## Naming
 Save each file with the pattern in the tokens: `{hub|era1|era2|era3|era4|common}_{type}_{name}.png`. Example: `era2_npc_turing.png`.
+- Animated sprites add a frame suffix: `_idle_0`, `_idle_1`, `_walk_0`, `_walk_1`.
+- Tokens specify PNG. Gemini downloads arrive as JPEG; convert to PNG before they go into the game.
 
 ## Checks before accepting a frame
 - Only palette colors from the tokens.
