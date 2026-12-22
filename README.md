@@ -89,6 +89,12 @@ npm run test:policies       # RLS tests as anon and authenticated
 aws amplifygen3 local stop
 ```
 
+Database tests without Amplify (requires Docker): migrations and RLS on `postgres:17` with a stubbed `auth.uid()`. They do not prove the real Amplify auth.
+
+```bash
+npm run test:db
+```
+
 ## Status
 
 | Stage | Name | State |
