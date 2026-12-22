@@ -15,8 +15,14 @@ Deadline for projects: 15 January 2027.
 - [x] S0.6 i18n setup with `locales/es.json` and `locales/en.json`. A test fails if the two files have different keys. Done 2026-12-22, `0f64973`.
 - [x] S0.7 Design tokens loaded from `design/quantum-piogamming-tokens.json` into CSS variables. Done 2026-12-22, `ad6353f`.
 - [x] S0.8 `npm run docs:check` script: fails if the README status table does not match `docs/checklist.md`. Add it to `npm run verify`. Done 2026-12-22, `6793cc2`.
-- [x] S0.9 ESLint import rules that enforce the layers (domain imports nothing from application, infrastructure or presentation). Done 2026-12-22.
-- [ ] S0.10 Copy `AGENTS.md`, `CLAUDE.md`, `docs/` and `.claude/skills/` into the repo. Confirm the Devin session reads `AGENTS.md` and reports the rules back in 5 lines.
+- [x] S0.9 ESLint import rules that enforce the layers (domain imports nothing from application, infrastructure or presentation). Done 2026-12-22, `fed3286`.
+- [x] S0.10 Copy `AGENTS.md`, `CLAUDE.md`, `docs/` and `.claude/skills/` into the repo. Confirm the Devin session reads `AGENTS.md` and reports the rules back in 5 lines. Done 2026-12-22.
+  - Files present in the repo. Rules read from `AGENTS.md` and reported back:
+    1. `AGENTS.md` points to `CLAUDE.md` (read first, follow exactly) and then `docs/conventions.md`.
+    2. `docs/checklist.md` is the only task list: top to bottom, one item and one Conventional Commit per item, push only to the stage branch, never `main`, never merge.
+    3. Clean layers (domain, application, infrastructure, presentation), SOLID and DRY, Zod on every input, no `eval()`, no secrets in the frontend.
+    4. English for code and docs; player text in Spanish with an English locale through i18n keys; colors and asset names only from design tokens; Amazon Braket is the only quantum SDK.
+    5. `npm run verify` and `npm run docs:check` pass before each commit, README stays in sync, blockers go under the item, and each run stops at the stage gate with a report.
 
 **Gate 0:** `npm run verify` passes. Amplify sandbox deploys. Proof file exists.
 
