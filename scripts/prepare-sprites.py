@@ -1,8 +1,9 @@
 """Prepare the Stage 1 sprites (S1.0).
 
-Reads the full-size generated images in design/frames/ and removes the
-background from character and prop sprites, writing the cutouts with the same
-file names to design/sprites/. Run it again whenever a frame changes:
+Reads the full-size generated images in design/frames/, removes the background
+from character and prop sprites, downscales everything to the 32 px pixel grid
+with nearest-neighbour resampling and writes the results with the same file
+names to design/sprites/. Run it again whenever a frame changes:
 
     python scripts/prepare-sprites.py
 """
@@ -10,6 +11,7 @@ file names to design/sprites/. Run it again whenever a frame changes:
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -19,16 +21,33 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = REPO_ROOT / "design" / "frames"
 DEFAULT_OUTPUT = REPO_ROOT / "design" / "sprites"
 
+TILE_PX = 32
+CHARACTER_FRAME = (32, 48)
+# Screens (backgrounds, UI panels) are 16:9, so 512x288 keeps the ratio on the 32 px grid.
+SCREEN_LONG_SIDE = 512
+PROP_LONG_SIDE = 96
+
 # Generated backgrounds are a flat colour with a few levels of noise; anything
 # further than this from the border colour is part of the sprite.
 BACKGROUND_TOLERANCE = 14
 # A border with more variation than this is a scene, not a flat backdrop to remove.
 FLAT_BORDER_MAX_DEVIATION = 10
 ALPHA_THRESHOLD = 128
+# Specks smaller than this share of the biggest figure are leftovers, not frames.
+MIN_FIGURE_SHARE = 0.05
 # Guide marks (dashed baselines, crosshairs) are thin lines; the opening below
 # erases features thinner than this many source pixels and keeps the figures.
 STRAY_MARK_MAX_THICKNESS = 20
 STRAY_MARK_WORK_SCALE = 4
+
+
+
+@dataclass
+class Sprite:
+    name: str
+    kind: str
+    image: Image.Image
+    note: str = ""
 
 
 def sprite_kind(name: str) -> str:
@@ -102,25 +121,108 @@ def strip_stray_marks(cutout: Image.Image) -> Image.Image:
     return Image.fromarray(pixels, "RGBA")
 
 
+def split_figures(cutout: Image.Image) -> list[Image.Image]:
+    """Split a cutout into the figures it holds, left to right.
+
+    Walk cycles and two-frame sheets come as several poses in one image,
+    separated by fully transparent columns.
+    """
+    alpha = np.asarray(cutout.getchannel("A")) > 0
+    filled_columns = alpha.any(axis=0)
+    runs, start = [], None
+    for x, filled in enumerate(list(filled_columns) + [False]):
+        if filled and start is None:
+            start = x
+        elif not filled and start is not None:
+            runs.append((start, x))
+            start = None
+    areas = [alpha[:, a:b].sum() for a, b in runs]
+    largest = max(areas)
+    figures = []
+    for (a, b), area in zip(runs, areas):
+        if area >= largest * MIN_FIGURE_SHARE:
+            figure = cutout.crop((a, 0, b, cutout.height))
+            figures.append(figure.crop(figure.getbbox()))
+    return figures
+
+
+def fit(image: Image.Image, box: tuple[int, int]) -> Image.Image:
+    """Scale uniformly with nearest neighbour so the image fits inside box."""
+    scale = min(box[0] / image.width, box[1] / image.height)
+    size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
+    return image.resize(size, Image.Resampling.NEAREST)
+
+
+def round_up_to_tile(value: int) -> int:
+    return -(-value // TILE_PX) * TILE_PX
+
+
+def place_bottom_center(image: Image.Image, size: tuple[int, int]) -> Image.Image:
+    canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+    canvas.paste(image, ((size[0] - image.width) // 2, size[1] - image.height))
+    return canvas
+
+
+def prepare_character(image: Image.Image) -> tuple[Image.Image, str]:
+    """Return a horizontal strip of 32x48 frames, one per pose in the source."""
+    figures = split_figures(strip_stray_marks(remove_background(image)))
+    # One scale for every pose keeps the character the same size across frames.
+    widest = max(f.width for f in figures)
+    tallest = max(f.height for f in figures)
+    scale = min(CHARACTER_FRAME[0] / widest, CHARACTER_FRAME[1] / tallest)
+    strip = Image.new("RGBA", (CHARACTER_FRAME[0] * len(figures), CHARACTER_FRAME[1]))
+    for index, figure in enumerate(figures):
+        size = (max(1, round(figure.width * scale)), max(1, round(figure.height * scale)))
+        frame = place_bottom_center(figure.resize(size, Image.Resampling.NEAREST), CHARACTER_FRAME)
+        strip.paste(frame, (index * CHARACTER_FRAME[0], 0))
+    note = f"{len(figures)} frames" if len(figures) > 1 else ""
+    return strip, note
+
+
+def prepare_prop(image: Image.Image) -> tuple[Image.Image, str]:
+    if not has_flat_border(image):
+        # A prop drawn as a full scene has no backdrop to cut out.
+        return prepare_screen(image)[0], "kept opaque: no flat background"
+    cutout = remove_background(image)
+    cutout = cutout.crop(cutout.getbbox())
+    scaled = fit(cutout, (PROP_LONG_SIDE, PROP_LONG_SIDE))
+    canvas = (round_up_to_tile(scaled.width), round_up_to_tile(scaled.height))
+    return place_bottom_center(scaled, canvas), ""
+
+
+def prepare_screen(image: Image.Image) -> tuple[Image.Image, str]:
+    scaled = fit(image.convert("RGBA"), (SCREEN_LONG_SIDE, SCREEN_LONG_SIDE))
+    canvas = (round_up_to_tile(scaled.width), round_up_to_tile(scaled.height))
+    if canvas == scaled.size:
+        return scaled, ""
+    framed = Image.new("RGBA", canvas, (0, 0, 0, 0))
+    framed.paste(scaled, ((canvas[0] - scaled.width) // 2, (canvas[1] - scaled.height) // 2))
+    return framed, "padded to the 32 px grid"
+
+
+PREPARERS = {"character": prepare_character, "prop": prepare_prop, "screen": prepare_screen}
+
+
+def prepare_all(source: Path, output: Path) -> list[Sprite]:
+    output.mkdir(parents=True, exist_ok=True)
+    sprites = []
+    for path in sorted(source.glob("*.png")):
+        kind = sprite_kind(path.name)
+        with Image.open(path) as image:
+            result, note = PREPARERS[kind](image)
+        result.save(output / path.name, optimize=True)
+        sprites.append(Sprite(path.name, kind, result, note))
+        print(f"{path.name}: {kind} {result.width}x{result.height} {note}".rstrip())
+    return sprites
+
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-    for path in sorted(args.source.glob("*.png")):
-        kind = sprite_kind(path.name)
-        if kind == "screen":
-            continue
-        with Image.open(path) as image:
-            if kind == "prop" and not has_flat_border(image):
-                # A prop drawn as a full scene has no backdrop to cut out.
-                continue
-            cutout = remove_background(image)
-        if kind == "character":
-            cutout = strip_stray_marks(cutout)
-        cutout.save(args.output / path.name, optimize=True)
-        print(f"{path.name}: {kind} background removed")
+    prepare_all(args.source, args.output)
 
 
 if __name__ == "__main__":
