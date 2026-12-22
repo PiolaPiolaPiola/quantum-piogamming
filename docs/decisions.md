@@ -30,7 +30,9 @@ Each decision has a status. Changing an approved decision needs a new entry that
 - **D-17 · Hosting (proposed):** Amplify Hosting on the free tier (ADR-002).
 
 ## Language
-- **D-18 · Code in English, player text in Spanish with English locale (proposed):** see `docs/conventions.md`.
+- **D-18 · Code in English, player text in Spanish with English locale (approved):** see `docs/conventions.md`.
+- **D-20 · i18n library: i18next (approved):** wrapped in a `t()` adapter (ADR-007).
+- **D-21 · Amazon Ergo not used (approved):** it is not needed for a game backend. Not evaluated further.
 
 ## Documentation
 - **D-19 · README is derived, never separate (approved):** the README gathers facts from `docs/`. Any change to features, architecture, contracts or costs updates the README in the same commit. See the `docs-sync` skill.

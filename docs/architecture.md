@@ -19,7 +19,7 @@ AWS Amplify Hosting, connected to the GitHub repository. Stays within the Amplif
 - **Open point:** the Braket SDK is Python, and the game is TypeScript. Confirm the Amplify function runtime for Python, or use a custom CDK resource, before Stage 4.
 - **Not used:** Qiskit. Braket is the only quantum SDK in the MVP.
 
-## ADR-007 · Internationalization (proposed)
+## ADR-007 · Internationalization (approved, D-20)
 - Spanish is the default locale, English is the second. Keys live in `src/locales/es.json` and `src/locales/en.json` and must have identical keys (S0.6).
 - Library: `i18next`, wrapped in a small `t()` adapter in `infrastructure/i18n/`, so the library can be replaced in one file.
 - Static text is translated once and reviewed by the owner. No runtime translation service in the MVP.
