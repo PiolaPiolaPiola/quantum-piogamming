@@ -29,7 +29,7 @@ Deadline for projects: 15 January 2027.
 
 ## Stage 1 · Walk (stage/1-walk)
 - [ ] S1.0 Assets for the walk stage: player and NPC sprites on `stage/1-assets` (`design/sprites/`), and the hub tileset `design/tiles/hub_tiles_autumn.png` with its atlas, on `design/tileset-brief`. Waiting for the owner to merge both.
-- [x] S1.1 Phaser boot scene that loads a 32 px placeholder tileset. Done 2026-12-24.
+- [x] S1.1 Phaser boot scene that loads a 32 px placeholder tileset. Done 2026-12-24, `8c6f979`.
   - Uses `public/assets/tiles/hub_tiles_autumn.png` and `hub_tiles_autumn.json` from the tileset branch. Brief: `docs/briefs/stage-1-devin.md`.
 - [ ] S1.2 Hub map in Tiled JSON with collision layer.
   - BLOCKED: owner spec pending. Needed before this item: map size in tiles, Piola's start tile, positions of the Schrödinger box and the portal, and blocked zones.
