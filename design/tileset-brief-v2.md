@@ -2,8 +2,16 @@
 
 Goal: the hub map should look like the reference street (facades, street props, trees, a stone gate), built from tiles only. This brief adds what the first sheet (`hub_tiles_autumn.png`) does not have. Use it with `design/tileset-brief.md` (format rules, palette) and `design/quantum-piogamming-tokens.json` (`hub_autumn_town`, approved).
 
+## Target (owner decision, 2026-12-24)
+The visual target is the reference street painting (the plane the owner approved). The hub must look like that painting. The stone arch gate must match the reference arch: a tall stone arch with a passage, flanked by stone pillars and a low wall on each side.
+
+Note: the painting uses tall facades in perspective. Flat 2 x 2 modules will not match it. The facade and roof modules below are sized in a way that stacks: a facade is built from one row of modules at its base plus one or two rows of upper-floor modules. See "Facade stacking".
+
 ## Why
 The current sheet has 16 tiles. The reference street needs facades, roofs, more props and a gate. Without these, the map looks like repeated blocks.
+
+## Facade stacking
+A building is a stack of modules on the grid: ground floor row (2 x 2), upper floor rows (2 x 2 each), roof row (2 x 2). A two-storey building is 2 x 4 tiles. A tall gable is 2 x 6 tiles. The map places the stack, so the owner can build any height. Each row is its own module. Upper rows reuse the window module from the facade set, so the sheet does not grow for each height.
 
 ## Format rules (same as v1)
 - 32 px grid, 2x display scale. Every tile on the grid. No margins between tiles in the sheet.
@@ -55,7 +63,8 @@ Buildings are made from modules, not whole houses. The map places modules side b
 **Trees and gate**
 25. `tree_autumn_large`, 3 x 3, large orange tree for the background, blocking on the trunk cell only.
 26. `wall_stone`, 1 x 1, low stone wall, blocking.
-27. `gate_stone_arch`, 3 x 2, stone arch gate with a passage in the middle. Passage cells passable, sides blocking. The portal glow is a separate object, not part of this tile.
+27. `gate_stone_arch`, 3 x 3, stone arch gate as in the reference: two stone pillars, an arch on top, a passage in the middle. Passage cells passable, pillars and arch blocking. Generate the arch at full reference size first, then check it fits 3 x 3. The portal glow is a separate object, not part of this tile.
+28. `gate_wall_stone`, 1 x 1 stone wall segment that joins the arch on each side, blocking. Matches the reference wall.
 
 Piola, the box and the portal are objects, not tiles. Do not draw them here.
 
@@ -77,5 +86,5 @@ Each image: flat magenta background for props and trees, no background for groun
 The first map rebuild needs items 1 to 15 and 16 to 24. Items 25 to 27 can come later, in a second pass.
 
 ## Open questions for the owner
-1. The reference is a painted street with tall facades. Modules at 2 x 2 will read flatter than the painting. Is that acceptable for the MVP?
-2. Should the portal arch (item 27) stay in the hub, or be a separate Act 1 entrance?
+1. Full match or flat modules? Matching the painting needs stacked facade rows, roof rows and a larger arch, so more Gemini images and more review time. Which do you choose: full match (recommended, your stated target) or flat modules for the MVP?
+2. The arch (item 27) is now the reference arch in the hub, not a separate Act 1 entrance.
