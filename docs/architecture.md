@@ -50,6 +50,8 @@ Layer imports are enforced by `no-restricted-imports` in `eslint.config.js`: `do
 ```
 amplify.jsonc       Gen 3 app, deploy and auth config
 migrations/         Gen 3 SQL migrations: tables, RLS policies, Postgres functions
+public/
+  assets/tiles/     tile sheets and atlases served as-is (hub_tiles_autumn.png and .json)
 src/
   domain/           pure logic: nodes, events, quantum, acts
   application/      use cases

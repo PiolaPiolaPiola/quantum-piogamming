@@ -25,10 +25,14 @@ Deadline for projects: 15 January 2027.
     5. `npm run verify` and `npm run docs:check` pass before each commit, README stays in sync, blockers go under the item, and each run stops at the stage gate with a report.
 
 **Gate 0:** `npm run verify` passes. Amplify sandbox deploys. Proof file exists.
+  - ACCEPTED BY THE OWNER (2026-12-24) with the local Postgres tests (`npm run test:db`) as the evidence for the RLS and function rules. The Amplify items above (S0.2, S0.3, S0.5 notes) stay open and are not closed by this acceptance.
 
 ## Stage 1 · Walk (stage/1-walk)
+- [ ] S1.0 Assets for the walk stage: player and NPC sprites on `stage/1-assets` (`design/sprites/`), and the hub tileset `design/tiles/hub_tiles_autumn.png` with its atlas, on `design/tileset-brief`. Waiting for the owner to merge both.
 - [ ] S1.1 Phaser boot scene that loads a 32 px placeholder tileset.
+  - Uses `public/assets/tiles/hub_tiles_autumn.png` and `hub_tiles_autumn.json` from the tileset branch. Brief: `docs/briefs/stage-1-devin.md`.
 - [ ] S1.2 Hub map in Tiled JSON with collision layer.
+  - BLOCKED: owner spec pending. Needed before this item: map size in tiles, Piola's start tile, positions of the Schrödinger box and the portal, and blocked zones.
 - [ ] S1.3 Player movement with arrow keys in four directions.
 - [ ] S1.4 Interactable objects show a `!` bubble when the player is near.
 - [ ] S1.5 `DialogBox` component: typewriter effect, text from i18n keys, Piola portrait.
