@@ -1,18 +1,44 @@
 import Phaser from 'phaser';
-import { COLLIDES_PROPERTY, HUB_LAYERS, HUB_OBJECTS, parseMapPoint } from '../../application/hub-map';
-import { PLAYER_HITBOX_PX, PLAYER_SIZE_PX, PLAYER_SPEED_PX_PER_S } from '../../domain/gameplay.config';
-import { directionFromKeys, movePlayer, type BlockedCell, type MovementWorld } from '../../domain/movement';
+import {
+  areaCenter,
+  COLLIDES_PROPERTY,
+  HUB_LAYERS,
+  HUB_OBJECTS,
+  parseMapArea,
+  parseMapPoint,
+} from '../../application/hub-map';
+import {
+  INTERACTION_RANGE_TILES,
+  PLAYER_HITBOX_PX,
+  PLAYER_SIZE_PX,
+  PLAYER_SPEED_PX_PER_S,
+} from '../../domain/gameplay.config';
+import { isWithinRange } from '../../domain/interaction';
+import { directionFromKeys, movePlayer, type BlockedCell, type MovementWorld, type Point } from '../../domain/movement';
 import { HUB_MAP, HUB_TILESET } from '../assets/tilesets';
+import { InteractBubble } from '../components/interact-bubble';
 import { BASE_PIXEL_SCALE, TILE_SIZE_PX } from '../pixel-art';
 import { SCENE_COLORS } from '../theme/scene-colors';
 
 const OUTLINE_PX = 1;
+
+// Placeholder blocks until the prop sprites are wired.
+const INTERACTABLE_PROPS = [
+  { name: HUB_OBJECTS.schrodingerBox, fill: SCENE_COLORS.cardboard, outline: SCENE_COLORS.halo },
+  { name: HUB_OBJECTS.gatePortal, fill: SCENE_COLORS.portal, outline: SCENE_COLORS.portalGlow },
+] as const;
+
+interface Interactable {
+  readonly center: Point;
+  readonly bubble: InteractBubble;
+}
 
 export class HubScene extends Phaser.Scene {
   static readonly KEY = 'HubScene';
   private player!: Phaser.GameObjects.Rectangle;
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   private world!: MovementWorld;
+  private interactables: Interactable[] = [];
 
   constructor() {
     super(HubScene.KEY);
@@ -27,6 +53,7 @@ export class HubScene extends Phaser.Scene {
       tileSize: TILE_SIZE_PX,
       isBlocked: blockedCells(map, walls),
     };
+    this.interactables = INTERACTABLE_PROPS.map((prop) => this.createInteractable(map, prop));
     this.player = this.createPlayer(map);
     this.keys = this.createKeys();
     this.followPlayer(map);
@@ -37,6 +64,9 @@ export class HubScene extends Phaser.Scene {
     const pressed = { up: up.isDown, down: down.isDown, left: left.isDown, right: right.isDown };
     const feet = movePlayer(this.player, directionFromKeys(pressed), deltaMs, this.world);
     this.player.setPosition(feet.x, feet.y);
+    for (const { center, bubble } of this.interactables) {
+      bubble.setVisible(isWithinRange(feet, center, INTERACTION_RANGE_TILES, TILE_SIZE_PX));
+    }
   }
 
   private createLayers(map: Phaser.Tilemaps.Tilemap): Phaser.Tilemaps.TilemapLayer {
@@ -46,6 +76,20 @@ export class HubScene extends Phaser.Scene {
     const walls = map.createLayer(HUB_LAYERS.walls, tileset);
     if (!walls) throw new Error(`Layer "${HUB_LAYERS.walls}" is not in map "${HUB_MAP.key}"`);
     return walls.setCollisionByProperty({ [COLLIDES_PROPERTY]: true });
+  }
+
+  private createInteractable(
+    map: Phaser.Tilemaps.Tilemap,
+    prop: (typeof INTERACTABLE_PROPS)[number],
+  ): Interactable {
+    const object = map.findObject(HUB_LAYERS.objects, (candidate) => candidate.name === prop.name);
+    const area = parseMapArea(object, prop.name);
+    const center = areaCenter(area);
+    this.add
+      .rectangle(area.x, area.y, area.width, area.height, prop.fill)
+      .setStrokeStyle(OUTLINE_PX, prop.outline)
+      .setOrigin(0);
+    return { center, bubble: new InteractBubble(this, center.x, area.y) };
   }
 
   // Placeholder block until the Piola sprite is wired; its origin is the feet point.

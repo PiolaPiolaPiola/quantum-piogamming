@@ -3,6 +3,9 @@
     "title": "Quantum Piogamming",
     "loading": "Loading..."
   },
+  "hub": {
+    "interactBubble": "!"
+  },
   "auth": {
     "signIn": "Sign in",
     "signOut": "Sign out",

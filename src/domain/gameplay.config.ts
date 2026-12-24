@@ -4,3 +4,5 @@ export const PLAYER_SPEED_PX_PER_S = 96;
 export const PLAYER_SIZE_PX = { width: 32, height: 48 } as const;
 // Only the feet collide, so Piola can stand right below a wall.
 export const PLAYER_HITBOX_PX = { width: 20, height: 12 } as const;
+// Piola's feet within this many tiles of an object's centre show its "!" bubble.
+export const INTERACTION_RANGE_TILES = 2;
