@@ -25,18 +25,24 @@ The sheet is 256 x 128 px, 8 columns of 32 px tiles. The atlas lists every tile 
 - Show one placeholder screen that draws three tiles (`ground_cobble_a`, `wall_brick`, `tree_autumn`) to prove the sheet loads. Nothing else.
 - Test: a unit test that the atlas parses and lists 16 tiles, with the names from the brief.
 
-### S1.2 Hub map in Tiled JSON (BLOCKED)
-Blocked until the owner gives the spec. Do not start this item until the checklist says it is unblocked. When it is unblocked, the spec gives:
-- map size in tiles
-- Piola's start tile
-- position of `hub_prop_schrodinger_box` and `hub_prop_gate_portal` (object layer)
-- blocked zones outside the walls
+### S1.2 Hub map in Tiled JSON
+Start only after the owner merges this spec and the checklist shows S1.2 as unblocked.
 
-When unblocked:
-- Build `public/maps/hub.json` in Tiled JSON format, with tile layers for ground and walls, and a collision layer.
-- Use tile names from the atlas. Set `collides: true` for every tile where the atlas says so.
+**Spec v1 (2026-12-24).** Proportions taken from the owner's reference image (`hub` mockup). Estimates, to be adjusted after the first render.
+- Map: 48 × 32 tiles (1536 × 1024 px at 1×).
+- Camera follows Piola, default zoom 2× (`basePixelScale` 2), clamped to the map edges. Zoom in and out is allowed within 1× to 3×.
+- Piola's start tile: (24, 22).
+- `hub_prop_schrodinger_box`: object at (32, 21), by the lit corner on the right.
+- `hub_prop_gate_portal`: object at (30, 13), at the era arch.
+- Blocked: the building band at rows 10 to 15, except the arch passage at columns 30 and 31, rows 13 to 15. Fence or wall at rows 30 and 31. Rows 0 to 9 are not in the reference image: treat them as wall, so the map has an edge.
+- Layers: `ground` (tile layer), `walls` (tile layer, blocking tiles), `objects` (object layer for the box and the portal). Collision comes from the atlas `collides` flag, not from drawn shapes.
+- Use only the 16 tiles of the sheet. Crates, barrels, poles, the desk and the chalkboard in the reference image are not in the sheet, so they are not in S1.2.
+
+Build steps:
+- Create `public/maps/hub.json` in Tiled JSON format with the three layers above.
+- Use tile names from the atlas. Set `collides: true` where the atlas says so.
 - Do not use any painted scene as a background. `hub_bg_autumn_town.png` is reference only.
-- The map loads through the boot scene from S1.1.
+- The map loads through the boot scene from S1.1 and renders with the camera from this spec.
 
 ## Rules for this brief
 - One commit per item, Conventional Commits in English, with the item ID at the end.

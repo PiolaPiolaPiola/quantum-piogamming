@@ -43,6 +43,15 @@ export function parseTileAtlas(data: unknown, expectedTileSize: number): TileAtl
   return atlas;
 }
 
+// Sheet cell of one part of a multi-cell tile, counted row by row as Tiled counts tile ids.
+export function atlasCellIndex(atlas: TileAtlas, tile: AtlasTile, dx: number, dy: number): number {
+  return (tile.row + dy) * atlas.columns + tile.col + dx;
+}
+
+export function atlasRowCount(atlas: TileAtlas): number {
+  return Math.max(...atlas.tiles.map((tile) => tile.row + tile.h));
+}
+
 export function findTile(atlas: TileAtlas, name: string): AtlasTile {
   const tile = atlas.tiles.find((candidate) => candidate.name === name);
   if (!tile) throw new Error(`Tile "${name}" is not in the atlas`);

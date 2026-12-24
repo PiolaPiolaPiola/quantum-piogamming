@@ -1,8 +1,7 @@
-// Tile sheets served from public/assets/tiles/. The atlas sits next to its sheet.
+// Tile sheets served from public/assets/tiles/ and maps from public/maps/.
 const TILES_PATH = 'assets/tiles';
+const MAPS_PATH = 'maps';
 
-function tileset(key: string) {
-  return { key, atlasKey: `${key}_atlas`, imageUrl: `${TILES_PATH}/${key}.png`, atlasUrl: `${TILES_PATH}/${key}.json` };
-}
-
-export const HUB_TILESET = tileset('hub_tiles_autumn');
+// The key matches the tileset name inside the Tiled maps that use the sheet.
+export const HUB_TILESET = { key: 'hub_tiles_autumn', imageUrl: `${TILES_PATH}/hub_tiles_autumn.png` };
+export const HUB_MAP = { key: 'hub', url: `${MAPS_PATH}/hub.json` };

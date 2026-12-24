@@ -17,6 +17,7 @@
     "verify": "npm run typecheck && npm run lint && npm run test && npm run docs:check",
     "test:policies": "vitest run --config vitest.policies.config.ts",
     "docs:check": "node scripts/docs-check.ts",
+    "maps:build": "node scripts/build-hub-map.ts",
     "test:db": "vitest run --config vitest.db.config.ts"
   },
   "devDependencies": {
