@@ -25,7 +25,7 @@ The walkable map is built in Tiled from 32 px tiles. The scene images in `design
 | `brickRed` (era2) | `#6B2D26` | Brick walls |
 | `autumnOak` (era2) | `#7A4B2A` | Wood, benches, doors |
 
-Status note: `hub_autumn_town` is **proposed** in the tokens file. Confirm it before using this brief for the final sheet.
+Status: `hub_autumn_town` is **approved** by the owner for the opening hub.
 
 ## Tiles required for Stage 1
 Tiles marked **blocking** get `collides: true` as a Tiled tile property. Every other tile gets `collides: false`.
@@ -65,7 +65,7 @@ Piola's box in the hub (`hub_prop_schrodinger_box`) and the portal (`hub_prop_ga
 ## How Devin uses it
 Devin imports `hub_tiles_autumn.png` in the Phaser boot scene (S1.1, placeholder first), then builds the hub map in Tiled (S1.2) using the tile names above. The `collides` property drives the collision layer. Devin does not generate or edit tiles.
 
-## Open questions for the owner
-1. Is the hub palette final? `hub_autumn_town` is still proposed.
-2. Do the other eras get the same tile set with their own palettes, or one shared set?
-3. Should the Stage 1 map use the painted scene (`hub_bg_autumn_town`) as a reference only, or as a visible background behind the tiles? (Recommended: reference only, to avoid two different looks.)
+## Decisions (owner)
+1. **Hub palette:** `hub_autumn_town` is final for the opening hub.
+2. **One tileset per era:** each era has its own tile set that matches that era's design. Only the hub is in this brief. Eras 1 to 4 get their own briefs later, with the same format rules.
+3. **Painted scenes are reference only.** `hub_bg_autumn_town` and the other `*_bg_*` frames show the mood. The map is built only from tiles, and no painted scene is used as a visible background.

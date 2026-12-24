@@ -57,7 +57,7 @@
         "darkVoid": { "value": "#0D101B" }
       },
       "hub_autumn_town": {
-        "status": "proposed",
+        "status": "approved",
         "autumnLeafOrange": { "value": "#D9822B", "role": "Follaje del pueblo" },
         "autumnLeafGold": { "value": "#E8B33C", "role": "Hojas en el suelo y luz cálida" },
         "lampAmber": { "value": "#FFB84D", "role": "Faroles" },
