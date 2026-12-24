@@ -57,7 +57,7 @@ Walls are full-square textures, not outlined objects. This is the one exception 
 10. `window_lit`, 1 x 2, window with `lampAmber` glow, blocking
 
 **Props (transparent, outlined)**
-11. `lamp_post`, 1 x 2, street lamp in `lampAmber`, blocking
+11. `lamp_post`, 1 x 3, street lamp in `lampAmber`, blocking. Accepted at 1 x 3 by the owner: a tall lamp is drawn as a 3-tile post, and its side arms may extend slightly past the footprint.
 12. `bench_wood`, 2 x 1, bench in `autumnOak`, blocking
 13. `planter`, 2 x 1, pot with a plant, blocking
 14. `tree_autumn`, 2 x 2, orange and gold foliage, blocking
