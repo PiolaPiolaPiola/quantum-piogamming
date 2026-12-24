@@ -42,6 +42,7 @@ Each decision has a status. Changing an approved decision needs a new entry that
 
 - **D-27 · record_learning_event is security definer (proposed by agent, S0.5; owner review pending):** ADR-003 asked for both "runs with the caller's permissions" and "direct writes to `knowledge_nodes` are denied"; with invoker rights the function could not write. It runs as `security definer` with `set search_path = ''`, scopes every statement to `auth.uid()`, rejects signed-out callers, and only `authenticated` may execute it. Owner can revert to invoker rights by granting table writes, at the cost of D-08.
 - **D-28 · Concept catalog (proposed by agent, S0.5):** the initial 13 `concept_id` values in `docs/contracts.md` come from the README, D-04, D-05 and the act template. The owner reviews them before Stage 1.
+- **D-29 · Dependencies added in Stage 1:** `phaser` 3.x for the boot scene and tile rendering (S1.1, D-16).
 
 ## Documentation
 - **D-19 · README is derived, never separate (approved):** the README gathers facts from `docs/`. Any change to features, architecture, contracts or costs updates the README in the same commit. See the `docs-sync` skill.

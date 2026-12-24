@@ -3,6 +3,18 @@
     "title": "Quantum Piogamming",
     "loading": "Loading..."
   },
+  "hub": {
+    "interactBubble": "!"
+  },
+  "dialog": {
+    "speaker": {
+      "piola": "Piola"
+    },
+    "hub": {
+      "schrodingerBox": "A closed box. Is there a cat inside? Until you open it, you do not know.",
+      "gatePortal": "The portal to the eras. It is still switched off."
+    }
+  },
   "auth": {
     "signIn": "Sign in",
     "signOut": "Sign out",
