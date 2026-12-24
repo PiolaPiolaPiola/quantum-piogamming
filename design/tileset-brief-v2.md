@@ -86,5 +86,5 @@ Each image: flat magenta background for props and trees, no background for groun
 The first map rebuild needs items 1 to 15 and 16 to 24. Items 25 to 27 can come later, in a second pass.
 
 ## Open questions for the owner
-1. Full match or flat modules? Matching the painting needs stacked facade rows, roof rows and a larger arch, so more Gemini images and more review time. Which do you choose: full match (recommended, your stated target) or flat modules for the MVP?
-2. The arch (item 27) is now the reference arch in the hub, not a separate Act 1 entrance.
+1. **Decided (owner, 2026-12-24): full match.** The hub uses stacked facade rows, roof rows and the reference arch. More Gemini images and more review time are expected.
+2. **Decided (owner, 2026-12-24):** the arch (item 27) is the reference arch in the hub, not a separate Act 1 entrance.
