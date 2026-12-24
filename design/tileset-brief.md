@@ -37,20 +37,32 @@ Tiles marked **blocking** get `collides: true` as a Tiled tile property. Every o
 4. `ground_leaves`, grass with fallen leaves
 5. `ground_grass_autumn`, grass in `autumnLeafGold` and `autumnLeafOrange`
 
-**Walls and buildings (transparent, outlined, blocking)**
-6. `wall_brick`, brick wall face in `brickRed`
-7. `wall_timber`, timber-framed wall
-8. `roof_slate`, roof edge, blocking
-9. `door_wood`, wooden door in `autumnOak` (passable: `collides: false`)
-10. `window_lit`, window with `lampAmber` glow, blocking
+**Footprint (size on the 32 px grid)**
+Each object has a footprint in tiles. Its sprite is drawn to that footprint, so it sits on the grid. Width x height in tiles, with pixels in brackets:
+- 1 x 1 = 32 x 32 px
+- 1 x 2 = 32 x 64 px (tall objects, drawn from the base upward)
+- 2 x 1 = 64 x 32 px (wide objects)
+- 2 x 2 = 64 x 64 px (large objects, such as a tree)
 
-**Props (transparent, outlined, blocking unless noted)**
-11. `lamp_post`, street lamp in `lampAmber`
-12. `bench_wood`, bench in `autumnOak`
-13. `planter`, pot with a plant
-14. `tree_autumn`, one tile, orange and gold foliage
-15. `chalkboard_outdoor`, blank board on a stand (no text)
-16. `fence_low`, low fence (passable: `collides: false`, decorative)
+The footprint is the area the object covers on the map. Collision follows the footprint unless the list says otherwise.
+
+**Walls (opaque texture tile, blocking)**
+Walls are full-square textures, not outlined objects. This is the one exception to the outline rule. Walls must still match the view and the palette.
+6. `wall_brick`, 1 x 1, brick texture in `brickRed`, blocking
+7. `wall_timber`, 1 x 1, timber-framed panel, blocking
+
+**Buildings and openings (transparent, outlined)**
+8. `roof_slate`, 2 x 1, roof edge, blocking
+9. `door_wood`, 1 x 2, wooden door in `autumnOak`, passable (`collides: false`)
+10. `window_lit`, 1 x 2, window with `lampAmber` glow, blocking
+
+**Props (transparent, outlined)**
+11. `lamp_post`, 1 x 2, street lamp in `lampAmber`, blocking
+12. `bench_wood`, 2 x 1, bench in `autumnOak`, blocking
+13. `planter`, 2 x 1, pot with a plant, blocking
+14. `tree_autumn`, 2 x 2, orange and gold foliage, blocking
+15. `chalkboard_outdoor`, 1 x 2, blank board on a stand (no text), blocking
+16. `fence_low`, 2 x 1, low fence, passable (`collides: false`, decorative)
 
 **Interactive (drawn as objects, not tiles)**
 Piola's box in the hub (`hub_prop_schrodinger_box`) and the portal (`hub_prop_gate_portal`) are placed as objects on Tiled's object layer. They are not part of this sheet.
@@ -61,6 +73,8 @@ Piola's box in the hub (`hub_prop_schrodinger_box`) and the portal (`hub_prop_ga
 - Palette: colours in the sheet match the hex values above. Sample three tiles.
 - No tile contains text, letters or numbers.
 - Objects match the view and outline rule above, and their blocking matches the list.
+- Every object uses the same three-quarter top-down view as the bench and planter. A front-facing object does not pass.
+- Each object fills its footprint from the table above, with no empty margin larger than one pixel.
 
 ## How Devin uses it
 Devin imports `hub_tiles_autumn.png` in the Phaser boot scene (S1.1, placeholder first), then builds the hub map in Tiled (S1.2) using the tile names above. The `collides` property drives the collision layer. Devin does not generate or edit tiles.
