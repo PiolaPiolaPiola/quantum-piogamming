@@ -22,5 +22,6 @@ export const SCENE_TEXT = {
   bodyFont: tokens.typography.body.family,
   main: tokens.color.quantumUI.textMain.value,
   muted: tokens.color.quantumUI.textMuted.value,
+  speaker: tokens.color.quantumUI.gold.value,
   onBubble: tokens.color.quantumUI.bgAbyss.value,
 } as const;

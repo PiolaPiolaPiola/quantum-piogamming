@@ -57,7 +57,7 @@ src/
   domain/           pure logic: nodes, events, quantum, acts
   application/      use cases, Zod schemas for external input (events, tile atlases, map objects)
   infrastructure/   Amplify client, adapters
-  presentation/     Phaser scenes (scenes/), UI components, theme/ (design tokens as CSS variables)
+  presentation/     Phaser scenes (scenes/), UI components (components/), theme/ (design tokens as CSS variables)
   locales/          es.json, en.json
 design/             tokens and asset naming
 scripts/            docs:check and maps:build (Node type stripping)

@@ -6,3 +6,5 @@ export const PLAYER_SIZE_PX = { width: 32, height: 48 } as const;
 export const PLAYER_HITBOX_PX = { width: 20, height: 12 } as const;
 // Piola's feet within this many tiles of an object's centre show its "!" bubble.
 export const INTERACTION_RANGE_TILES = 2;
+// Dialog text speed.
+export const TYPEWRITER_CHARS_PER_SECOND = 40;

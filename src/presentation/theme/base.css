@@ -7,3 +7,10 @@ body {
   font-family: var(--font-body);
   image-rendering: var(--image-rendering);
 }
+
+/* The game canvas scales to fit this box (Phaser Scale.FIT). */
+#app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}

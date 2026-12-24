@@ -17,20 +17,33 @@ import { isWithinRange } from '../../domain/interaction';
 import { directionFromKeys, movePlayer, type BlockedCell, type MovementWorld, type Point } from '../../domain/movement';
 import { HUB_MAP, HUB_TILESET } from '../assets/tilesets';
 import { InteractBubble } from '../components/interact-bubble';
+import { UI_EVENTS } from '../events';
 import { BASE_PIXEL_SCALE, TILE_SIZE_PX } from '../pixel-art';
 import { SCENE_COLORS } from '../theme/scene-colors';
+import { UiScene } from './ui-scene';
 
 const OUTLINE_PX = 1;
 
 // Placeholder blocks until the prop sprites are wired.
 const INTERACTABLE_PROPS = [
-  { name: HUB_OBJECTS.schrodingerBox, fill: SCENE_COLORS.cardboard, outline: SCENE_COLORS.halo },
-  { name: HUB_OBJECTS.gatePortal, fill: SCENE_COLORS.portal, outline: SCENE_COLORS.portalGlow },
+  {
+    name: HUB_OBJECTS.schrodingerBox,
+    dialogKey: 'dialog.hub.schrodingerBox',
+    fill: SCENE_COLORS.cardboard,
+    outline: SCENE_COLORS.halo,
+  },
+  {
+    name: HUB_OBJECTS.gatePortal,
+    dialogKey: 'dialog.hub.gatePortal',
+    fill: SCENE_COLORS.portal,
+    outline: SCENE_COLORS.portalGlow,
+  },
 ] as const;
 
 interface Interactable {
   readonly center: Point;
   readonly bubble: InteractBubble;
+  readonly dialogKey: string;
 }
 
 export class HubScene extends Phaser.Scene {
@@ -39,6 +52,7 @@ export class HubScene extends Phaser.Scene {
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   private world!: MovementWorld;
   private interactables: Interactable[] = [];
+  private dialogOpen = false;
 
   constructor() {
     super(HubScene.KEY);
@@ -57,9 +71,15 @@ export class HubScene extends Phaser.Scene {
     this.player = this.createPlayer(map);
     this.keys = this.createKeys();
     this.followPlayer(map);
+    this.connectDialog();
   }
 
   override update(_time: number, deltaMs: number): void {
+    if (Phaser.Input.Keyboard.JustDown(this.keys.space)) this.interact();
+    if (!this.dialogOpen) this.movePlayer(deltaMs);
+  }
+
+  private movePlayer(deltaMs: number): void {
     const { up, down, left, right } = this.keys;
     const pressed = { up: up.isDown, down: down.isDown, left: left.isDown, right: right.isDown };
     const feet = movePlayer(this.player, directionFromKeys(pressed), deltaMs, this.world);
@@ -89,7 +109,28 @@ export class HubScene extends Phaser.Scene {
       .rectangle(area.x, area.y, area.width, area.height, prop.fill)
       .setStrokeStyle(OUTLINE_PX, prop.outline)
       .setOrigin(0);
-    return { center, bubble: new InteractBubble(this, center.x, area.y) };
+    return { center, dialogKey: prop.dialogKey, bubble: new InteractBubble(this, center.x, area.y) };
+  }
+
+  // All hub input stays here; the overlay only reacts to events.
+  private interact(): void {
+    if (this.dialogOpen) {
+      this.game.events.emit(UI_EVENTS.dialogAdvance);
+      return;
+    }
+    const target = this.interactables.find(({ bubble }) => bubble.visible);
+    if (!target) return;
+    this.dialogOpen = true;
+    this.game.events.emit(UI_EVENTS.dialogOpen, target.dialogKey);
+  }
+
+  private connectDialog(): void {
+    const onClosed = () => {
+      this.dialogOpen = false;
+    };
+    this.game.events.on(UI_EVENTS.dialogClosed, onClosed);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(UI_EVENTS.dialogClosed, onClosed));
+    this.scene.launch(UiScene.KEY);
   }
 
   // Placeholder block until the Piola sprite is wired; its origin is the feet point.
