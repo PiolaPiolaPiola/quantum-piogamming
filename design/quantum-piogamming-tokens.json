@@ -42,7 +42,7 @@
         "trenchBeige": { "value": "#C8B392" }
       },
       "era3_quantum_idea_1980s": {
-        "status": "proposed",
+        "status": "approved",
         "lectureWalnut": { "value": "#5A3E2B", "role": "Mobiliario del aula de conferencias" },
         "chalkWhite": { "value": "#E8E6DF", "role": "Pizarrón y diagramas de circuito" },
         "phosphorGreen": { "value": "#7CFC9A", "role": "Terminales y trazos de circuito de la época" },
