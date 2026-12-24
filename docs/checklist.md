@@ -37,9 +37,10 @@ Deadline for projects: 15 January 2027.
   - Speed is `PLAYER_SPEED_PX_PER_S` in `src/domain/gameplay.config.ts`. Piola is a placeholder block (32 × 48, `piolaYellow`) until the player sprite is wired. The box and the portal are not atlas tiles, so they do not collide.
 - [x] S1.4 Interactable objects show a `!` bubble when the player is near. Done 2026-12-24, `46136f0`.
   - Range is `INTERACTION_RANGE_TILES` (2) from the object centre. The box and the portal are placeholder blocks until their sprites are wired.
-- [x] S1.5 `DialogBox` component: typewriter effect, text from i18n keys, Piola portrait. Done 2026-12-24.
+- [x] S1.5 `DialogBox` component: typewriter effect, text from i18n keys, Piola portrait. Done 2026-12-24, `fd02ee0`.
   - Portrait pending asset: a `piolaYellow` placeholder block stands in for the Piola portrait. Space opens the line of the box or the portal when its `!` bubble shows, skips the typing, then closes the box.
 - [ ] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`.
+  - BLOCKED: needs the Amplify backend for `UserProfile` (no AWS credentials in agent runs).
 
 **Gate 1:** the player can walk the hub and finish the intro dialog.
 
