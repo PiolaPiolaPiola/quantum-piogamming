@@ -54,9 +54,9 @@ public/
   assets/tiles/     tile sheets and atlases served as-is (hub_tiles_autumn.png and .json)
 src/
   domain/           pure logic: nodes, events, quantum, acts
-  application/      use cases
+  application/      use cases, Zod schemas for external input (events, tile atlases)
   infrastructure/   Amplify client, adapters
-  presentation/     Phaser scenes, UI components, theme/ (design tokens as CSS variables)
+  presentation/     Phaser scenes (scenes/), UI components, theme/ (design tokens as CSS variables)
   locales/          es.json, en.json
 design/             tokens and asset naming
 docs/               checklist, architecture, contracts, decisions, reports

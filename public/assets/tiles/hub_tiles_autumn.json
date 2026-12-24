@@ -1,0 +1,168 @@
+{
+  "image": "hub_tiles_autumn.png",
+  "tileSize": 32,
+  "columns": 8,
+  "note": "Multi-cell objects occupy w x h cells starting at (col, row). Tiled: one tile id per cell; collides applies to every cell of the object, except door_wood and fence_low which are passable.",
+  "tiles": [
+    {
+      "name": "ground_cobble_a",
+      "col": 0,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "x": 0,
+      "y": 0,
+      "collides": false
+    },
+    {
+      "name": "ground_cobble_b",
+      "col": 1,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "x": 32,
+      "y": 0,
+      "collides": false
+    },
+    {
+      "name": "ground_path_dirt",
+      "col": 2,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "x": 64,
+      "y": 0,
+      "collides": false
+    },
+    {
+      "name": "ground_leaves",
+      "col": 3,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "x": 96,
+      "y": 0,
+      "collides": false
+    },
+    {
+      "name": "ground_grass_autumn",
+      "col": 4,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "x": 128,
+      "y": 0,
+      "collides": false
+    },
+    {
+      "name": "wall_brick",
+      "col": 5,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "x": 160,
+      "y": 0,
+      "collides": true
+    },
+    {
+      "name": "wall_timber",
+      "col": 6,
+      "row": 0,
+      "w": 1,
+      "h": 1,
+      "x": 192,
+      "y": 0,
+      "collides": true
+    },
+    {
+      "name": "roof_slate",
+      "col": 0,
+      "row": 1,
+      "w": 2,
+      "h": 1,
+      "x": 0,
+      "y": 32,
+      "collides": true
+    },
+    {
+      "name": "door_wood",
+      "col": 7,
+      "row": 0,
+      "w": 1,
+      "h": 2,
+      "x": 224,
+      "y": 0,
+      "collides": false
+    },
+    {
+      "name": "window_lit",
+      "col": 2,
+      "row": 1,
+      "w": 1,
+      "h": 2,
+      "x": 64,
+      "y": 32,
+      "collides": true
+    },
+    {
+      "name": "lamp_post",
+      "col": 3,
+      "row": 1,
+      "w": 1,
+      "h": 3,
+      "x": 96,
+      "y": 32,
+      "collides": true
+    },
+    {
+      "name": "bench_wood",
+      "col": 4,
+      "row": 1,
+      "w": 2,
+      "h": 1,
+      "x": 128,
+      "y": 32,
+      "collides": true
+    },
+    {
+      "name": "planter",
+      "col": 0,
+      "row": 2,
+      "w": 2,
+      "h": 1,
+      "x": 0,
+      "y": 64,
+      "collides": true
+    },
+    {
+      "name": "tree_autumn",
+      "col": 4,
+      "row": 2,
+      "w": 2,
+      "h": 2,
+      "x": 128,
+      "y": 64,
+      "collides": true
+    },
+    {
+      "name": "chalkboard_outdoor",
+      "col": 6,
+      "row": 1,
+      "w": 1,
+      "h": 2,
+      "x": 192,
+      "y": 32,
+      "collides": true
+    },
+    {
+      "name": "fence_low",
+      "col": 0,
+      "row": 3,
+      "w": 2,
+      "h": 1,
+      "x": 0,
+      "y": 96,
+      "collides": false
+    }
+  ]
+}

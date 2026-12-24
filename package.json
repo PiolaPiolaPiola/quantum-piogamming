@@ -34,6 +34,7 @@
     "@aws-amplifygen3/db-js": "^1.0.0",
     "@aws-amplifygen3/postgrest-js": "^1.0.0",
     "i18next": "^27.2.16",
+    "phaser": "^3.90.0",
     "zod": "^4.6.7"
   }
 }
