@@ -56,7 +56,7 @@ Read this file first. Keep changes small. Follow the checklist.
 - Write `docs/reports/YYYY-MM-DD.md` at the end of every run: items done, commits, blockers, next item.
 - AWS costs: use the local simulator. Do not call Braket managed simulators or QPUs, and do not call Bedrock, unless a feature flag is on and the item says so.
 - Do not start a stage whose gate is not passed. Do not skip a blocked item by changing its acceptance criteria.
-- No destructive actions: no data deletion, no force push, no account changes. Only `npx ampx sandbox` deploys to the personal sandbox.
+- No destructive actions: no data deletion, no force push, no account changes. Development runs the backend only on the local stack (`aws amplifygen3 local run`). Cloud deploys wait for the owner's go-ahead.
 
 ## Definition of done
 - `npm run verify` passes.
