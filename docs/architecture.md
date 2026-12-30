@@ -18,7 +18,7 @@ AWS Amplify Hosting, connected to the GitHub repository. Stays within the Amplif
 - **Writes to node status:** only through `record_learning_event`. Direct writes to `knowledge_nodes` are denied by policy.
 
 ## ADR-004 · Quantum SDK: Amazon Braket only (approved, D-15)
-- **Client:** a small statevector simulator in `domain/quantum/` for 1–3 qubits (H, X, Z, CNOT). It checks challenges offline and instantly. Its results must match Braket `LocalSimulator` in tests.
+- **Client:** a small statevector simulator in `domain/quantum/` for 1–3 qubits (H, X, Z, CNOT). It checks challenges offline and instantly. Its results must match Braket `LocalSimulator` in tests: `tests/contracts/braket-reference.contract.test.ts` compares amplitudes, up to a global phase, with the fixture from `scripts/braket-reference/`.
 - **Server (Act 4 and verification):** a Lambda that runs the Amazon Braket SDK with `LocalSimulator`. Braket managed simulators or QPUs need a new ADR and a feature flag, because they cost money.
 - **Open point:** the Braket SDK is Python, and the game is TypeScript. Gen 3 runs server code through framework routes. Confirm how a Python verification service fits (an API route, a separate function, or a custom resource) before Stage 4.
 - **Not used:** Qiskit. Braket is the only quantum SDK in the MVP.
@@ -65,7 +65,7 @@ scripts/            docs:check and maps:build (Node type stripping)
 docs/               checklist, architecture, contracts, decisions, reports
 tests/
   unit/             unit tests, run by npm run verify
-  contracts/        Zod rules vs SQL migrations, run by npm run verify
+  contracts/        Zod rules vs SQL migrations, browser simulator vs Braket fixtures, run by npm run verify
   policies/         RLS tests against the local Data API (npm run test:policies)
   db/               migrations and RLS on postgres:17 in Docker, stubbed auth (npm run test:db)
   fixtures/         braket-reference.json, written by scripts/braket-reference/generate.py
