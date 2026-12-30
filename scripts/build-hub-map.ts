@@ -36,10 +36,12 @@ interface Placement {
 // Layout v2 (2026-12-30), in tiles. Positions are the top-left cell of each tile.
 const MAP = { w: 48, h: 32 };
 const PLAYER_START = { col: 24, row: 22 };
+// Each prop's area is the size of its placeholder block until the sprites arrive.
 const PROPS = [
-  { name: HUB_OBJECTS.schrodingerBox, col: 32, row: 21 },
+  { name: HUB_OBJECTS.schrodingerBox, col: 32, row: 21, w: 1, h: 1 },
   // The brief's (37, 14) sits behind the wall at rows 16-17; the arch moved down two rows, so did the portal.
-  { name: HUB_OBJECTS.gatePortal, col: 37, row: 16 },
+  // It fills the arch passage, both open cells of the arch's middle column.
+  { name: HUB_OBJECTS.gatePortal, col: 37, row: 16, w: 1, h: 2 },
 ];
 
 const ROOFS: Area = { col: 0, row: 0, w: MAP.w, h: 4 };
@@ -195,9 +197,9 @@ function tileLayer(id: number, name: string, data: Grid) {
   return { id, name, type: 'tilelayer', width: MAP.w, height: MAP.h, x: 0, y: 0, opacity: 1, visible: true, data };
 }
 
-function tileObject(id: number, name: string, col: number, row: number) {
+function tileObject(id: number, { name, col, row, w, h }: Placement & { w: number; h: number }) {
   const base = { id, name, type: 'prop', rotation: 0, visible: true };
-  return { ...base, x: col * TILE_SIZE, y: row * TILE_SIZE, width: TILE_SIZE, height: TILE_SIZE };
+  return { ...base, x: col * TILE_SIZE, y: row * TILE_SIZE, width: w * TILE_SIZE, height: h * TILE_SIZE };
 }
 
 function buildObjects() {
@@ -213,7 +215,7 @@ function buildObjects() {
     width: 0,
     height: 0,
   };
-  return [playerStart, ...PROPS.map((prop, i) => tileObject(i + 2, prop.name, prop.col, prop.row))];
+  return [playerStart, ...PROPS.map((prop, i) => tileObject(i + 2, prop))];
 }
 
 function buildTileset(name: string, atlas: TileAtlas) {

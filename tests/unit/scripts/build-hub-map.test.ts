@@ -62,11 +62,26 @@ const walls = layerData(HUB_LAYERS.walls);
 const wallCell = (col: number, row: number) => cellByGid.get(walls[row * WIDTH + col] ?? 0);
 const isBlocked = (col: number, row: number) => wallCell(col, row)?.blocks ?? false;
 
-function objectTile(name: string): [number, number] {
+function mapObject(name: string) {
   const objects = hubMap.layers.find((layer) => layer.name === HUB_LAYERS.objects);
   const object = objects && 'objects' in objects ? objects.objects.find((o) => o.name === name) : undefined;
   if (!object) throw new Error(`No object ${name}`);
+  return object;
+}
+
+function objectTile(name: string): [number, number] {
+  const object = mapObject(name);
   return [Math.floor(object.x / TILE), Math.floor(object.y / TILE)];
+}
+
+// Every tile a placeholder block covers, as "col,row".
+function objectCells(name: string): string[] {
+  const { x, y, width, height } = mapObject(name);
+  const cells: string[] = [];
+  for (let row = y / TILE; row < (y + height) / TILE; row++) {
+    for (let col = x / TILE; col < (x + width) / TILE; col++) cells.push(`${col},${row}`);
+  }
+  return cells;
 }
 
 // Cells Piola can walk to from the start, four directions, inside the map.
@@ -145,6 +160,17 @@ describe('public/maps/hub.json', () => {
     expect(intoBuildings.sort()).toEqual(ARCH_PASSAGE);
     expect(reachable.has(objectTile(HUB_OBJECTS.schrodingerBox).join(','))).toBe(true);
     expect(reachable.has(objectTile(HUB_OBJECTS.gatePortal).join(','))).toBe(true);
+  });
+
+  it('sizes the placeholders: the box one tile, the portal the whole arch passage', () => {
+    expect(objectCells(HUB_OBJECTS.schrodingerBox)).toEqual(['32,21']);
+    expect(objectCells(HUB_OBJECTS.gatePortal)).toEqual(ARCH_PASSAGE);
+  });
+
+  it('puts every placeholder cell on open ground Piola can reach', () => {
+    const reachable = reachableFrom(objectTile(HUB_OBJECTS.playerStart));
+    const cells = [HUB_OBJECTS.schrodingerBox, HUB_OBJECTS.gatePortal].flatMap(objectCells);
+    expect(cells.filter((cell) => !reachable.has(cell))).toEqual([]);
   });
 
   it('places the player start, the box and the portal on their layout tiles', () => {
