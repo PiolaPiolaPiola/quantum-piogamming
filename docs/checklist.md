@@ -68,7 +68,7 @@ Deadline for projects: 15 January 2027.
 - [ ] S4.3 Act 2 Bletchley: narrated, with one optional classical logic challenge.
 - [ ] S4.4 Act 3 Quantum idea: circuit builder with H, X, CNOT. Grover challenge with 4 items and one iteration.
 - [ ] S4.5 Act 4 Cryo lab: Bell state challenge. Verification Lambda with Braket `LocalSimulator`. Blocked until ADR-004 Python runtime is confirmed. Add a test that the browser simulator and `LocalSimulator` agree.
-  - Pre-Gate 3 parts 1 to 5 done 2026-12-30 on `stage/4-acts` (D-30): statevector core, Zod contract, Braket reference fixtures, agreement test, verify handler and container (local tests only). Still open: the Bell state challenge in the Cryo lab, and the AWS deployment, which needs the owner's go-ahead.
+  - Pre-Gate 3 parts 1 to 5 done 2026-12-30 on `stage/4-acts` (D-30), `83abc26` to `945f6c1`: statevector core, Zod contract, Braket reference fixtures, agreement test, verify handler and container (local tests only). Still open: the Bell state challenge in the Cryo lab, and the AWS deployment, which needs the owner's go-ahead.
 - [ ] S4.6 Final portal, Coming Soon.
 
 **Gate 4:** all four acts are playable from the act files.
