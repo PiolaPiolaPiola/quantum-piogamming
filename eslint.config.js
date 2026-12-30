@@ -26,7 +26,8 @@ const domainIsPure = {
 };
 
 export default tseslint.config(
-  { ignores: ['dist/', 'node_modules/', '.amplify/'] },
+  // tools/ holds local helper apps that are not part of the game (their bundles are not linted).
+  { ignores: ['dist/', 'node_modules/', '.amplify/', 'tools/'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
