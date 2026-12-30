@@ -101,7 +101,7 @@ npm run test:db
 |---|---|---|
 | 0 | Foundations | Done |
 | 1 | Walk | In progress |
-| 2 | First challenge | Not started |
+| 2 | First challenge | In progress |
 | 3 | Vault and export | Not started |
 | 4 | Acts 2 to 4 | Not started |
 | 5 | Polish and submission | Not started |
