@@ -5,31 +5,37 @@ import { buildHubMap, formatMap } from '../../../scripts/build-hub-map';
 import { HUB_LAYERS, HUB_OBJECTS, HUB_TILESETS } from '../../../src/application/hub-map';
 import { atlasCellIndex, findTile, parseTileAtlas } from '../../../src/application/tile-atlas.schema';
 
-// Layout v2 (2026-12-30) from docs/briefs/hub-layout-v2.md, in tiles.
+// Layout v2 (2026-12-30) from docs/briefs/hub-layout-v2.md, cut to three floors on
+// 2026-12-31: facades end at row 11, the sidewalk is rows 12-13 and the street 14-27.
 const WIDTH = 48;
 const HEIGHT = 32;
 const TILE = 32;
-const BUILDING_BAND_LAST_ROW = 17;
-const STREET_ROWS = { first: 20, last: 27 };
-const ARCH_PASSAGE = ['37,16', '37,17'];
+const BUILDING_BAND_LAST_ROW = 11;
+const STREET_ROWS = { first: 14, last: 27 };
+// Above the sidewalk only the open door cells and the top of the arch passage are reachable.
+const REACHABLE_ABOVE_SIDEWALK = ['0,11', '12,11', '13,11', '22,11', '23,11', '37,11'];
+const ARCH_PASSAGE = ['37,11', '37,12'];
 // Pieces that stand whole on the walls layer, with their top-left tile.
 const PIECES: [string, number, number][] = [
   ['tree_autumn_large', 38, 0],
   ['tree_autumn_large', 43, 0],
-  ['shop_brick_awning', 0, 18],
-  ['mid_brick_door', 12, 18],
-  ['timber_facade_door', 22, 18],
-  ['gate_stone_arch', 36, 15],
-  ['crates_stack', 29, 18],
-  ['crate_wood', 31, 19],
-  ['barrel_wood', 28, 19],
-  ['crates_stack', 42, 18],
-  ['crate_wood', 44, 19],
-  ['lamp_iron_lit', 4, 20],
-  ['lamp_iron_lit', 44, 20],
-  ['sign_board_blank', 9, 20],
-  ['bench_wood', 14, 20],
-  ['planter_autumn', 17, 20],
+  ['chimney_brick', 3, 2],
+  ['chimney_brick', 11, 2],
+  ['chimney_brick', 24, 2],
+  ['shop_brick_awning', 0, 10],
+  ['mid_brick_door', 12, 10],
+  ['timber_facade_door', 22, 10],
+  ['gate_stone_arch', 36, 10],
+  ['crates_stack', 29, 12],
+  ['crate_wood', 31, 13],
+  ['barrel_wood', 28, 13],
+  ['crates_stack', 42, 12],
+  ['crate_wood', 44, 13],
+  ['lamp_iron_lit', 4, 12],
+  ['lamp_iron_lit', 45, 12],
+  ['sign_board_blank', 9, 12],
+  ['bench_wood', 14, 13],
+  ['planter_autumn', 17, 13],
   ['bush_autumn', 0, 26],
   ['bush_autumn', 44, 26],
 ];
@@ -145,7 +151,7 @@ describe('public/maps/hub.json', () => {
   it('builds the back and right walls from wall_stone_seamless in its 2 x 2 pattern', () => {
     const wall = findTile(atlas, 'wall_stone_seamless');
     const wallAreas = [
-      { firstCol: 28, lastCol: 46, firstRow: 9, lastRow: 17 },
+      { firstCol: 28, lastCol: 46, firstRow: 6, lastRow: 11 },
       { firstCol: 47, lastCol: 47, firstRow: 4, lastRow: 27 },
     ];
     for (const { firstCol, lastCol, firstRow, lastRow } of wallAreas) {
@@ -169,7 +175,7 @@ describe('public/maps/hub.json', () => {
     for (let row = STREET_ROWS.first; row <= STREET_ROWS.last; row++) {
       for (let col = 0; col < WIDTH - 1; col++) {
         const cell = wallCell(col, row);
-        if (cell?.blocks) expect(['lamp_iron_lit', 'sign_board_blank', 'bench_wood', 'planter_autumn', 'bush_autumn']).toContain(cell.name);
+        if (cell?.blocks) expect(['lamp_iron_lit', 'bush_autumn']).toContain(cell.name);
       }
     }
   });
@@ -177,7 +183,7 @@ describe('public/maps/hub.json', () => {
   it('lets Piola reach the building band only through the arch passage', () => {
     const reachable = reachableFrom(objectTile(HUB_OBJECTS.playerStart));
     const intoBuildings = [...reachable].filter((key) => Number(key.split(',')[1]) <= BUILDING_BAND_LAST_ROW);
-    expect(intoBuildings.sort()).toEqual(ARCH_PASSAGE);
+    expect(intoBuildings.sort()).toEqual(REACHABLE_ABOVE_SIDEWALK);
     expect(reachable.has(objectTile(HUB_OBJECTS.schrodingerBox).join(','))).toBe(true);
     expect(reachable.has(objectTile(HUB_OBJECTS.gatePortal).join(','))).toBe(true);
   });
@@ -196,6 +202,6 @@ describe('public/maps/hub.json', () => {
   it('places the player start, the box and the portal on their layout tiles', () => {
     expect(objectTile(HUB_OBJECTS.playerStart)).toEqual([24, 22]);
     expect(objectTile(HUB_OBJECTS.schrodingerBox)).toEqual([32, 21]);
-    expect(objectTile(HUB_OBJECTS.gatePortal)).toEqual([37, 16]);
+    expect(objectTile(HUB_OBJECTS.gatePortal)).toEqual([37, 11]);
   });
 });

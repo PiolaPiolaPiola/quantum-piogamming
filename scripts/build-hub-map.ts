@@ -33,49 +33,58 @@ interface Placement {
   row: number;
 }
 
-// Layout v2 (2026-12-30), in tiles. Positions are the top-left cell of each tile.
+// Layout v2 (2026-12-30), in tiles, cut to three floors on 2026-12-31 to match the reference.
+// Positions are the top-left cell of each tile.
 const MAP = { w: 48, h: 32 };
 const PLAYER_START = { col: 24, row: 22 };
 // Each prop's area is the size of its placeholder block until the sprites arrive.
 const PROPS = [
   { name: HUB_OBJECTS.schrodingerBox, col: 32, row: 21, w: 1, h: 1 },
-  // The brief's (37, 14) sits behind the wall at rows 16-17; the arch moved down two rows, so did the portal.
   // It fills the arch passage, both open cells of the arch's middle column.
-  { name: HUB_OBJECTS.gatePortal, col: 37, row: 16, w: 1, h: 2 },
+  { name: HUB_OBJECTS.gatePortal, col: 37, row: 11, w: 1, h: 2 },
 ];
 
 const ROOFS: Area = { col: 0, row: 0, w: MAP.w, h: 4 };
 const CAPS_ROW = 4;
 const STACK_ROW = 6;
-const SIDEWALK: Area = { col: 0, row: 18, w: MAP.w, h: 2 };
-const STREET: Area = { col: 0, row: 20, w: MAP.w, h: 8 };
+const SIDEWALK: Area = { col: 0, row: 12, w: MAP.w, h: 2 };
+const STREET: Area = { col: 0, row: 14, w: MAP.w, h: 14 };
 const CURB: Area = { col: 0, row: 28, w: MAP.w, h: 1 };
 const EDGE: Area = { col: 0, row: 29, w: MAP.w, h: 2 };
 const HEDGE: Area = { col: 0, row: 31, w: MAP.w, h: 1 };
-const BACK_WALL: Area = { col: 28, row: 9, w: 19, h: 9 };
+const BACK_WALL: Area = { col: 28, row: 6, w: 19, h: 6 };
 const RIGHT_WALL: Area = { col: 47, row: 4, w: 1, h: 24 };
 const WALL = 'wall_stone_seamless';
 const TREES = [
   { name: 'tree_autumn_large', col: 38, row: 0 },
   { name: 'tree_autumn_large', col: 43, row: 0 },
 ];
-// The brief's (36, 13) left rows 16-17 of the wall under the passage, so the portal was unreachable.
-// At (36, 15) the arch stands on the sidewalk and its open middle column is (37, 16)-(37, 17).
-const ARCH = { name: 'gate_stone_arch', col: 36, row: 15 };
+// Chimneys rise from the slate over the brick gables and the timber roof, as in the reference.
+const CHIMNEYS: Placement[] = [
+  { name: 'chimney_brick', col: 3, row: 2 },
+  { name: 'chimney_brick', col: 11, row: 2 },
+  { name: 'chimney_brick', col: 24, row: 2 },
+];
+// The arch stands on the sidewalk with its base one row under the wall's, so its
+// open middle column is (37, 11)-(37, 12).
+const ARCH = { name: 'gate_stone_arch', col: 36, row: 10 };
 
-// Facade columns, two tiles wide, from the cap at row 4 down to the ground floor at rows 18-19.
+// Facade columns, two tiles wide, from the cap at row 4 down to the ground floor at rows 10-11.
+// Three floors each: two mid modules over the ground floor, as in the reference.
 const GABLE = 'brick_facade_gable';
 const SLATE = 'roof_slate_block';
 const B_WIN = 'mid_brick_window';
 const B_PLAIN = 'mid_brick_plain';
 const T_ROOF = 'roof_timber_block';
-const T_WIN = 'timber_facade_window';
-const T_PLAIN = 'timber_facade_plain';
-const BRICK_HOUSE = [B_WIN, B_WIN, B_WIN, B_WIN, B_WIN, B_PLAIN, B_PLAIN];
-const BRICK_HOUSE_RIGHT = [B_WIN, B_PLAIN, B_WIN, B_PLAIN, B_WIN, B_PLAIN, B_PLAIN];
-const TIMBER_HOUSE = [T_WIN, T_WIN, T_WIN, T_PLAIN, T_PLAIN, T_PLAIN, T_PLAIN];
+// mid_timber_* stack without the light top band that seams timber_facade_*.
+const M_T_WIN = 'mid_timber_window';
+const M_T_PLAIN = 'mid_timber_plain';
+// Ground floors get windows at street level, like the reference facades.
+const BRICK_HOUSE = [B_WIN, B_WIN, B_WIN];
+const BRICK_HOUSE_RIGHT = [B_WIN, B_PLAIN, B_WIN];
+const TIMBER_HOUSE = [M_T_WIN, M_T_WIN, M_T_WIN];
 const FACADE_COLUMNS: { col: number; stack: string[] }[] = [
-  { col: 0, stack: [GABLE, B_PLAIN, B_PLAIN, B_PLAIN, B_PLAIN, B_PLAIN, B_PLAIN, 'shop_brick_awning'] },
+  { col: 0, stack: [GABLE, B_PLAIN, B_PLAIN, 'shop_brick_awning'] },
   { col: 2, stack: [GABLE, ...BRICK_HOUSE] },
   { col: 4, stack: [SLATE, ...BRICK_HOUSE] },
   { col: 6, stack: [GABLE, ...BRICK_HOUSE] },
@@ -85,32 +94,32 @@ const FACADE_COLUMNS: { col: number; stack: string[] }[] = [
   { col: 14, stack: [GABLE, ...BRICK_HOUSE_RIGHT] },
   { col: 16, stack: [GABLE, ...BRICK_HOUSE_RIGHT] },
   { col: 18, stack: [T_ROOF, ...TIMBER_HOUSE] },
-  { col: 20, stack: [T_ROOF, ...TIMBER_HOUSE] },
+  { col: 20, stack: [T_ROOF, M_T_WIN, M_T_PLAIN, M_T_WIN] },
   { col: 22, stack: [T_ROOF, ...TIMBER_HOUSE.slice(0, -1), 'timber_facade_door'] },
-  { col: 24, stack: [T_ROOF, ...TIMBER_HOUSE] },
-  { col: 26, stack: [T_ROOF, ...TIMBER_HOUSE] },
+  { col: 24, stack: [T_ROOF, M_T_PLAIN, M_T_WIN, M_T_WIN] },
+  { col: 26, stack: [T_ROOF, M_T_WIN, M_T_PLAIN, M_T_WIN] },
 ];
-// The brief's barrel at (27, 19) fell on the timber house; it moved one tile right, next to the crates.
+// Crates stand on the sidewalk at the foot of the wall; the rest dress the sidewalk edge.
 const STREET_PROPS: Placement[] = [
-  { name: 'crates_stack', col: 29, row: 18 },
-  { name: 'crate_wood', col: 31, row: 19 },
-  { name: 'barrel_wood', col: 28, row: 19 },
-  { name: 'crates_stack', col: 42, row: 18 },
-  { name: 'crate_wood', col: 44, row: 19 },
-  { name: 'lamp_iron_lit', col: 4, row: 20 },
-  { name: 'lamp_iron_lit', col: 44, row: 20 },
-  { name: 'sign_board_blank', col: 9, row: 20 },
+  { name: 'crates_stack', col: 29, row: 12 },
+  { name: 'crate_wood', col: 31, row: 13 },
+  { name: 'barrel_wood', col: 28, row: 13 },
+  { name: 'crates_stack', col: 42, row: 12 },
+  { name: 'crate_wood', col: 44, row: 13 },
+  { name: 'lamp_iron_lit', col: 4, row: 12 },
+  { name: 'lamp_iron_lit', col: 45, row: 12 },
+  { name: 'sign_board_blank', col: 9, row: 12 },
   // As in the reference: the bench right of the brick door, the planter before the timber house.
-  { name: 'bench_wood', col: 14, row: 20 },
-  { name: 'planter_autumn', col: 17, row: 20 },
+  { name: 'bench_wood', col: 14, row: 13 },
+  { name: 'planter_autumn', col: 17, row: 13 },
   { name: 'bush_autumn', col: 0, row: 26 },
   { name: 'bush_autumn', col: 44, row: 26 },
 ];
 // Leaves stay off the way from Piola's start to the box and to the arch.
 const LEAVES = { name: 'leaves_pile', count: 10, seed: 20261230 };
 const PIOLA_PATH: Area[] = [
-  { col: 23, row: 20, w: 16, h: 4 },
-  { col: 36, row: 16, w: 3, h: 8 },
+  { col: 23, row: 14, w: 16, h: 10 },
+  { col: 36, row: 11, w: 3, h: 13 },
 ];
 
 type Grid = number[];
@@ -195,6 +204,7 @@ function buildWalls(atlas: TileAtlas): Grid {
   const grid = createGrid();
   fill(grid, atlas, SLATE, ROOFS);
   for (const tree of TREES) stamp(grid, atlas, tree, true);
+  for (const chimney of CHIMNEYS) stamp(grid, atlas, chimney, true);
   for (const { col, stack } of FACADE_COLUMNS) {
     stack.forEach((name, i) => stamp(grid, atlas, { name, col, row: CAPS_ROW + i * 2 }));
   }
