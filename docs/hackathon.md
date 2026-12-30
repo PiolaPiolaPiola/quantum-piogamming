@@ -3,7 +3,7 @@
 Source: AWS Builder Center page for the hackathon. Deadline for projects: 15 January 2027.
 
 ## Required submission items
-1. **Agent Toolkit proof:** the Amplify skill installed in the AWS Agent Toolkit and used to build the app. Proof: `TODO`
+1. **Agent Toolkit proof:** the Amplify skill installed in the AWS Agent Toolkit and used to build the app. Proof: installation screenshot `docs/proof/aws-skill-installed.png` (`aws agent-toolkit add-skill --skill-name aws-amplify`, output `Installed aws-amplify (v3)`, 12/29/2026). Usage evidence: `docs/proof/s0.3-local-status.txt` (`aws amplifygen3 local status`, the Gen 3 local backend with gateway, db and auth healthy). Policy tests on the same local Gen 3 stack: `docs/proof/s0.3-test-policies.clean.txt` (26 of 26 passing; the raw terminal log is kept as `docs/proof/s0.3-test-policies.txt`).
 2. **Amplify deployment:** web app on AWS Amplify, on the free tier. URL: `TODO`
 3. **Live app:** public URL that works during judging. Apps that are not live do not move on.
 4. **GitHub repo:** app code and README. The README must let someone else run the code.

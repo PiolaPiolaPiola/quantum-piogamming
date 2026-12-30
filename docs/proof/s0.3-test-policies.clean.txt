@@ -1,0 +1,56 @@
+﻿
+> quantum-piogamming@0.0.0 test:policies
+> vitest run --config vitest.policies.config.ts
+
+ RUN  v5.1.2 C:/Users/piola/Documents/quantum-piogamming
+
+stderr | tests/policies/read-only-tables.policy.test.ts > knowledge_nodes RLS
+
+stderr | tests/policies/record-learning-event.policy.test.ts > record_learning_event
+
+stderr | tests/policies/journal-entries.policy.test.ts > journal_entries RLS
+
+stderr | tests/policies/user-profiles.policy.test.ts > user_profiles RLS
+
+stderr | tests/policies/read-only-tables.policy.test.ts > knowledge_nodes RLS > denies anon 
+reads
+
+stderr | tests/policies/record-learning-event.policy.test.ts > record_learning_event
+
+stderr | tests/policies/user-profiles.policy.test.ts > user_profiles RLS
+
+stderr | tests/policies/journal-entries.policy.test.ts > journal_entries RLS
+
+stderr | tests/policies/read-only-tables.policy.test.ts > learning_events RLS
+
+stderr | tests/policies/record-learning-event.policy.test.ts > record_learning_event > is 
+denied to anon
+
+stderr | tests/policies/user-profiles.policy.test.ts > user_profiles RLS > denies anon reads
+
+stderr | tests/policies/journal-entries.policy.test.ts > journal_entries RLS > denies anon 
+reads and writes
+
+stderr | tests/policies/user-profiles.policy.test.ts > user_profiles RLS > denies anon 
+inserts
+
+stderr | tests/policies/journal-entries.policy.test.ts > journal_entries RLS > denies anon 
+reads and writes
+
+ Γ£ô tests/policies/user-profiles.policy.test.ts (7 tests) 3355ms
+ Γ£ô tests/policies/journal-entries.policy.test.ts (5 tests) 3403ms
+stderr | tests/policies/read-only-tables.policy.test.ts > learning_events RLS > denies anon 
+reads
+
+ Γ£ô tests/policies/read-only-tables.policy.test.ts (6 tests) 3551ms
+   Γ£ô knowledge_nodes RLS (3)
+     Γ£ô denies anon reads 460ms
+ Γ£ô tests/policies/record-learning-event.policy.test.ts (8 tests) 3698ms
+   Γ£ô record_learning_event (8)
+     Γ£ô creates the node and counts the evidence once per idempotency key 307ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  23:25:40
+   Duration  4.59s (tests 95%, import 3%, transform 1%)
+

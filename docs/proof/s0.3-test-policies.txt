@@ -1,0 +1,79 @@
+﻿
+> quantum-piogamming@0.0.0 test:policies
+> vitest run --config vitest.policies.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/piola/Documents/quantum-piogamming[39m
+
+node.exe : [90mstderr[2m | tests/policies/read-only-tables.policy.test.ts[2m > [22m[2mknowledge_nodes RLS
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...ledge_nodes RLS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/record-learning-event.policy.test.ts[2m > [22m[2mrecord_learning_event
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/journal-entries.policy.test.ts[2m > [22m[2mjournal_entries RLS
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/user-profiles.policy.test.ts[2m > [22m[2muser_profiles RLS
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/read-only-tables.policy.test.ts[2m > [22m[2mknowledge_nodes RLS[2m > [22m[2mdenies anon 
+reads
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/record-learning-event.policy.test.ts[2m > [22m[2mrecord_learning_event
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/user-profiles.policy.test.ts[2m > [22m[2muser_profiles RLS
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/journal-entries.policy.test.ts[2m > [22m[2mjournal_entries RLS
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/read-only-tables.policy.test.ts[2m > [22m[2mlearning_events RLS
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/record-learning-event.policy.test.ts[2m > [22m[2mrecord_learning_event[2m > [22m[2mis 
+denied to anon
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/user-profiles.policy.test.ts[2m > [22m[2muser_profiles RLS[2m > [22m[2mdenies anon reads
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/journal-entries.policy.test.ts[2m > [22m[2mjournal_entries RLS[2m > [22m[2mdenies anon 
+reads and writes
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/user-profiles.policy.test.ts[2m > [22m[2muser_profiles RLS[2m > [22m[2mdenies anon 
+inserts
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+[90mstderr[2m | tests/policies/journal-entries.policy.test.ts[2m > [22m[2mjournal_entries RLS[2m > [22m[2mdenies anon 
+reads and writes
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+ [32mΓ£ô[39m tests/policies/user-profiles.policy.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 3355[2mms[22m[39m
+ [32mΓ£ô[39m tests/policies/journal-entries.policy.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3403[2mms[22m[39m
+[90mstderr[2m | tests/policies/read-only-tables.policy.test.ts[2m > [22m[2mlearning_events RLS[2m > [22m[2mdenies anon 
+reads
+[22m[39m[auth-js] localStorage is unavailable; keeping the session in memory for this page. It will not survive a reload.
+
+ [32mΓ£ô[39m tests/policies/read-only-tables.policy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3551[2mms[22m[39m
+   [32mΓ£ô[39m knowledge_nodes RLS [2m(3)[22m
+     [33m[2mΓ£ô[22m[39m denies anon reads[33m 460[2mms[22m[39m
+ [32mΓ£ô[39m tests/policies/record-learning-event.policy.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 3698[2mms[22m[39m
+   [32mΓ£ô[39m record_learning_event [2m(8)[22m
+     [33m[2mΓ£ô[22m[39m creates the node and counts the evidence once per idempotency key[33m 307[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m26 passed[39m[22m[90m (26)[39m
+[2m   Start at [22m 23:25:40
+[2m   Duration [22m 4.59s[2m (tests 95%, import 3%, transform 1%)[22m
+
+
