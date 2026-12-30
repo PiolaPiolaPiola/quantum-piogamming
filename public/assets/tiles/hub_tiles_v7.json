@@ -878,6 +878,16 @@
       "x": 0,
       "y": 704,
       "blocking_cells": []
+    },
+    {
+      "name": "player_female_idle",
+      "col": 0,
+      "row": 30,
+      "w": 2,
+      "h": 2,
+      "x": 0,
+      "y": 960,
+      "blocking_cells": []
     }
   ]
 }

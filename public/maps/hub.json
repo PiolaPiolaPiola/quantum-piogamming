@@ -90,11 +90,11 @@
       "name": "hub_tiles_v7",
       "image": "../assets/tiles/hub_tiles_v7.png",
       "imagewidth": 256,
-      "imageheight": 960,
+      "imageheight": 1024,
       "tilewidth": 32,
       "tileheight": 32,
       "columns": 8,
-      "tilecount": 240,
+      "tilecount": 256,
       "margin": 0,
       "spacing": 0,
       "tiles": [

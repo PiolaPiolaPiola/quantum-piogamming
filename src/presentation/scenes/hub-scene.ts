@@ -21,7 +21,7 @@ import { directionFromKeys, movePlayer, type BlockedCell, type MovementWorld, ty
 import { HUB_MAP, HUB_TILESET_IMAGES } from '../assets/tilesets';
 import { InteractBubble } from '../components/interact-bubble';
 import { UI_EVENTS } from '../events';
-import { BASE_PIXEL_SCALE, TILE_SIZE_PX } from '../pixel-art';
+import { TILE_SIZE_PX } from '../pixel-art';
 import { SCENE_COLORS } from '../theme/scene-colors';
 import { UiScene } from './ui-scene';
 
@@ -161,11 +161,12 @@ export class HubScene extends Phaser.Scene {
     this.scene.launch(UiScene.KEY);
   }
 
-  // The sprite's origin is the feet point.
+  // The sprite's origin is the feet point. The player is the character; Piola the chick stands beside, still.
   private createPlayer(map: Phaser.Tilemaps.Tilemap): Phaser.GameObjects.Image {
     const object = map.findObject(HUB_LAYERS.objects, (candidate) => candidate.name === HUB_OBJECTS.playerStart);
     const start = parseMapPoint(object, HUB_OBJECTS.playerStart);
-    return this.add.image(start.x, start.y, HUB_TILESETS.town, HUB_SPRITES.piola).setOrigin(0.5, 1);
+    this.add.image(start.x + TILE_SIZE_PX, start.y, HUB_TILESETS.town, HUB_SPRITES.piola).setOrigin(0.5, 1);
+    return this.add.image(start.x, start.y, HUB_TILESETS.town, HUB_SPRITES.player).setOrigin(0.5, 1);
   }
 
   private createKeys(): Phaser.Types.Input.Keyboard.CursorKeys {
@@ -177,10 +178,13 @@ export class HubScene extends Phaser.Scene {
   private followPlayer(map: Phaser.Tilemaps.Tilemap): void {
     const camera = this.cameras.main;
     camera.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
-    camera.setZoom(BASE_PIXEL_SCALE);
+    // Closer than the pixel-art base scale would be, so the street and the houses above and below fit on screen.
+    camera.setZoom(HUB_CAMERA_ZOOM);
     camera.startFollow(this.player, true);
   }
 }
+
+const HUB_CAMERA_ZOOM = 1;
 
 // Wall tiles flagged by the atlas, and everything outside the map.
 function blockedCells(map: Phaser.Tilemaps.Tilemap, walls: Phaser.Tilemaps.TilemapLayer): BlockedCell {
