@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import hubAtlas from '../../../public/assets/tiles/hub_tiles_autumn.json';
 import v4Atlas from '../../../public/assets/tiles/hub_tiles_v4.json';
 import v5Atlas from '../../../public/assets/tiles/hub_tiles_v5.json';
+import v6Atlas from '../../../public/assets/tiles/hub_tiles_v6.json';
 import { HUB_SPRITES } from '../../../src/application/hub-map';
 import v3Atlas from '../../fixtures/atlases/hub_tiles_v3.json';
 import tokens from '../../../design/quantum-piogamming-tokens.json';
@@ -86,6 +87,15 @@ describe('parseTileAtlas with blocking_cells (S1.7)', () => {
     const v4Names = parseTileAtlas(v4Atlas, TILE_SIZE).tiles.map((tile) => tile.name);
     expect(atlas.tiles.map((tile) => tile.name)).toEqual([...v4Names, ...Object.values(HUB_SPRITES)]);
     for (const sprite of Object.values(HUB_SPRITES)) expect(findTile(atlas, sprite)).toMatchObject({ w: 1, h: 1 });
+  });
+
+  it('parses the v6 atlas: v5 tiles plus the planter, the bench and the seamless wall', () => {
+    const atlas = parseTileAtlas(v6Atlas, TILE_SIZE);
+    const v5Names = parseTileAtlas(v5Atlas, TILE_SIZE).tiles.map((tile) => tile.name);
+    expect(atlas.tiles.map((tile) => tile.name)).toEqual([...v5Names, 'planter_autumn', 'bench_wood', 'wall_stone_seamless']);
+    expect(findTile(atlas, 'planter_autumn')).toMatchObject({ w: 1, h: 1, blockingCells: [[0, 0]] });
+    expect(findTile(atlas, 'bench_wood')).toMatchObject({ w: 2, h: 1, blockingCells: [[0, 0], [1, 0]] });
+    expect(findTile(atlas, 'wall_stone_seamless')).toMatchObject({ w: 2, h: 2, blockingCells: [[0, 0], [1, 0], [0, 1], [1, 1]] });
   });
 
   it('reads collides as every cell blocking or none', () => {

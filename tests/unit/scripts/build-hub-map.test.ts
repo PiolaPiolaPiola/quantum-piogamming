@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import hubMap from '../../../public/maps/hub.json';
-import v5Atlas from '../../../public/assets/tiles/hub_tiles_v5.json';
+import v6Atlas from '../../../public/assets/tiles/hub_tiles_v6.json';
 import { buildHubMap, formatMap } from '../../../scripts/build-hub-map';
 import { HUB_LAYERS, HUB_OBJECTS, HUB_TILESETS } from '../../../src/application/hub-map';
 import { atlasCellIndex, findTile, parseTileAtlas } from '../../../src/application/tile-atlas.schema';
@@ -28,11 +28,13 @@ const PIECES: [string, number, number][] = [
   ['lamp_iron_lit', 4, 20],
   ['lamp_iron_lit', 44, 20],
   ['sign_board_blank', 9, 20],
+  ['bench_wood', 14, 20],
+  ['planter_autumn', 17, 20],
   ['bush_autumn', 0, 26],
   ['bush_autumn', 44, 26],
 ];
 
-const atlas = parseTileAtlas(v5Atlas, TILE);
+const atlas = parseTileAtlas(v6Atlas, TILE);
 const [tileset] = hubMap.tilesets;
 if (!tileset) throw new Error('hub.json has no tileset');
 
@@ -102,7 +104,7 @@ function reachableFrom([startCol, startRow]: [number, number]): Set<string> {
 
 describe('public/maps/hub.json', () => {
   it('matches npm run maps:build output', () => {
-    expect(formatMap(buildHubMap(v5Atlas))).toBe(formatMap(hubMap));
+    expect(formatMap(buildHubMap(v6Atlas))).toBe(formatMap(hubMap));
   });
 
   it('is 48 x 32 tiles of 32 px with ground, walls and objects layers', () => {
@@ -114,7 +116,7 @@ describe('public/maps/hub.json', () => {
     ]);
   });
 
-  it('uses only atlas v5 tiles and fills the whole ground layer', () => {
+  it('uses only atlas v6 tiles and fills the whole ground layer', () => {
     expect(hubMap.tilesets.map(({ name }) => name)).toEqual([HUB_TILESETS.town]);
     const ground = layerData(HUB_LAYERS.ground);
     expect(ground).toHaveLength(WIDTH * HEIGHT);
@@ -140,6 +142,24 @@ describe('public/maps/hub.json', () => {
     }
   });
 
+  it('builds the back and right walls from wall_stone_seamless in its 2 x 2 pattern', () => {
+    const wall = findTile(atlas, 'wall_stone_seamless');
+    const wallAreas = [
+      { firstCol: 28, lastCol: 46, firstRow: 9, lastRow: 17 },
+      { firstCol: 47, lastCol: 47, firstRow: 4, lastRow: 27 },
+    ];
+    for (const { firstCol, lastCol, firstRow, lastRow } of wallAreas) {
+      for (let row = firstRow; row <= lastRow; row++) {
+        for (let col = firstCol; col <= lastCol; col++) {
+          if (wallCell(col, row)?.name === 'gate_stone_arch') continue;
+          const expected = tileset.firstgid + atlasCellIndex(atlas, wall, col % 2, row % 2);
+          expect({ col, row, gid: walls[row * WIDTH + col] }).toEqual({ col, row, gid: expected });
+        }
+      }
+    }
+    expect(walls.some((gid) => cellByGid.get(gid)?.name === 'wall_stone')).toBe(false);
+  });
+
   it('blocks the right wall column and the hedge row', () => {
     for (let row = 4; row <= STREET_ROWS.last; row++) expect({ row, blocked: isBlocked(WIDTH - 1, row) }).toEqual({ row, blocked: true });
     for (let col = 0; col < WIDTH; col++) expect({ col, blocked: isBlocked(col, HEIGHT - 1) }).toEqual({ col, blocked: true });
@@ -149,7 +169,7 @@ describe('public/maps/hub.json', () => {
     for (let row = STREET_ROWS.first; row <= STREET_ROWS.last; row++) {
       for (let col = 0; col < WIDTH - 1; col++) {
         const cell = wallCell(col, row);
-        if (cell?.blocks) expect(['lamp_iron_lit', 'sign_board_blank', 'bush_autumn']).toContain(cell.name);
+        if (cell?.blocks) expect(['lamp_iron_lit', 'sign_board_blank', 'bench_wood', 'planter_autumn', 'bush_autumn']).toContain(cell.name);
       }
     }
   });

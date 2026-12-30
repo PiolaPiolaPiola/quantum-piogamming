@@ -9,7 +9,7 @@ export const HUB_OBJECTS = {
 } as const;
 export const COLLIDES_PROPERTY = 'collides';
 // Tileset names inside hub.json; the scenes load each sheet under the same key.
-export const HUB_TILESETS = { town: 'hub_tiles_v5' } as const;
+export const HUB_TILESETS = { town: 'hub_tiles_v6' } as const;
 // Sprites drawn from the town sheet by their atlas name.
 export const HUB_SPRITES = { piola: 'piola_chick_idle', schrodingerBox: 'box_schrodinger_idle' } as const;
 

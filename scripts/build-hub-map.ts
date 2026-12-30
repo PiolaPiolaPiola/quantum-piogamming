@@ -1,5 +1,5 @@
 // npm run maps:build — writes public/maps/hub.json (Tiled JSON) from the hub layout v2 in
-// docs/briefs/hub-layout-v2.md and the v5 tile atlas. Runs on Node's built-in TypeScript type stripping.
+// docs/briefs/hub-layout-v2.md and the v6 tile atlas. Runs on Node's built-in TypeScript type stripping.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { COLLIDES_PROPERTY, HUB_LAYERS, HUB_OBJECTS, HUB_TILESETS } from '../src/application/hub-map.ts';
@@ -54,6 +54,7 @@ const EDGE: Area = { col: 0, row: 29, w: MAP.w, h: 2 };
 const HEDGE: Area = { col: 0, row: 31, w: MAP.w, h: 1 };
 const BACK_WALL: Area = { col: 28, row: 9, w: 19, h: 9 };
 const RIGHT_WALL: Area = { col: 47, row: 4, w: 1, h: 24 };
+const WALL = 'wall_stone_seamless';
 const TREES = [
   { name: 'tree_autumn_large', col: 38, row: 0 },
   { name: 'tree_autumn_large', col: 43, row: 0 },
@@ -99,6 +100,9 @@ const STREET_PROPS: Placement[] = [
   { name: 'lamp_iron_lit', col: 4, row: 20 },
   { name: 'lamp_iron_lit', col: 44, row: 20 },
   { name: 'sign_board_blank', col: 9, row: 20 },
+  // As in the reference: the bench right of the brick door, the planter before the timber house.
+  { name: 'bench_wood', col: 14, row: 20 },
+  { name: 'planter_autumn', col: 17, row: 20 },
   { name: 'bush_autumn', col: 0, row: 26 },
   { name: 'bush_autumn', col: 44, row: 26 },
 ];
@@ -134,6 +138,16 @@ function fill(grid: Grid, atlas: TileAtlas, name: string, area: Area): void {
   const tile = findTile(atlas, name);
   for (let row = area.row; row < area.row + area.h; row += tile.h) {
     for (let col = area.col; col < area.col + area.w; col += tile.w) stamp(grid, atlas, { name, col, row }, true);
+  }
+}
+
+// Repeats a seamless tile on the map grid, so neighbouring areas join; cells past the area edge are cut off.
+function fillSeamless(grid: Grid, atlas: TileAtlas, name: string, area: Area): void {
+  const tile = findTile(atlas, name);
+  for (let row = area.row; row < area.row + area.h; row++) {
+    for (let col = area.col; col < area.col + area.w; col++) {
+      grid[row * MAP.w + col] = FIRST_GID + atlasCellIndex(atlas, tile, col % tile.w, row % tile.h);
+    }
   }
 }
 
@@ -184,8 +198,8 @@ function buildWalls(atlas: TileAtlas): Grid {
   for (const { col, stack } of FACADE_COLUMNS) {
     stack.forEach((name, i) => stamp(grid, atlas, { name, col, row: CAPS_ROW + i * 2 }));
   }
-  fill(grid, atlas, 'wall_stone', BACK_WALL);
-  fill(grid, atlas, 'wall_stone', RIGHT_WALL);
+  fillSeamless(grid, atlas, WALL, BACK_WALL);
+  fillSeamless(grid, atlas, WALL, RIGHT_WALL);
   stamp(grid, atlas, ARCH, true);
   for (const prop of STREET_PROPS) stamp(grid, atlas, prop);
   fill(grid, atlas, 'hedge_low', HEDGE);
