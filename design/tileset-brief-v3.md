@@ -1,6 +1,6 @@
 # Tileset brief v3 (for Gemini): hub street, facades and doors
 
-Status: generated and approved as `design/tiles/hub_tiles_v3.png` (34 tiles, atlas `hub_tiles_v3.json`). This brief records what was made and the rules the map must follow. `tileset-brief-v2.md` is kept as history.
+Status: approved by the owner on 2026-12-30 as the base of the hub, `design/tiles/hub_tiles_v3.png` (34 tiles, atlas `hub_tiles_v3.json`). Acceptance is visual: the hub is done when the owner approves a side-by-side capture against the reference street painting. Tiles do not reproduce the painting pixel for pixel. Still to make: lamp post with light, shopfront with awning, a two-pitch timber roof, and the bench and planter from v1. This brief records what was made and the rules the map must follow. `tileset-brief-v2.md` is kept as history.
 
 Goal: the hub looks like the reference street painting the owner approved. The hub is built from tiles only, with no painted background. Use with `design/tileset-brief.md` (format rules, palette) and `design/quantum-piogamming-tokens.json` (`hub_autumn_town`, approved).
 
