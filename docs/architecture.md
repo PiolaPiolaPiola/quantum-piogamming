@@ -20,7 +20,7 @@ AWS Amplify Hosting, connected to the GitHub repository. Stays within the Amplif
 ## ADR-004 · Quantum SDK: Amazon Braket only (approved, D-15)
 - **Client:** a small statevector simulator in `domain/quantum/` for 1–3 qubits (H, X, Z, CNOT). It checks challenges offline and instantly. Its results must match Braket `LocalSimulator` in tests: `tests/contracts/braket-reference.contract.test.ts` compares amplitudes, up to a global phase, with the fixture from `scripts/braket-reference/`.
 - **Server (Act 4 and verification):** a Lambda that runs the Amazon Braket SDK with `LocalSimulator`. Braket managed simulators or QPUs need a new ADR and a feature flag, because they cost money.
-- **Open point:** the Braket SDK is Python, and the game is TypeScript. Gen 3 runs server code through framework routes. Confirm how a Python verification service fits (an API route, a separate function, or a custom resource) before Stage 4.
+- **Python runtime (D-30):** the Braket SDK is Python. `functions/braket-verify/` is a Python Lambda in a container image, deployed as its own SAM stack outside `amplify.jsonc`. It is optional: the browser simulator decides the result. Handler and image are tested locally (`pytest`, `docker build`); no deployment is approved yet.
 - **Not used:** Qiskit. Braket is the only quantum SDK in the MVP.
 
 ## ADR-007 · Internationalization (approved, D-20)
@@ -60,6 +60,8 @@ src/
   presentation/     Phaser scenes (scenes/), UI components (components/), theme/ (design tokens as CSS variables)
   locales/          es.json, en.json
 design/             tokens and asset naming
+functions/
+  braket-verify/    Python Lambda container: Braket LocalSimulator verification (D-30), local tests only
 scripts/            docs:check and maps:build (Node type stripping)
   braket-reference/ Python: Braket LocalSimulator reference fixtures (no AWS calls)
 docs/               checklist, architecture, contracts, decisions, reports

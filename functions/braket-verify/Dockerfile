@@ -1,0 +1,9 @@
+# Braket verification Lambda (D-30). Built and tested on the owner's machine; not deployed by agents.
+FROM public.ecr.aws/lambda/python:3.13
+
+COPY requirements.txt ${LAMBDA_TASK_ROOT}/
+RUN pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/requirements.txt
+
+COPY handler.py ${LAMBDA_TASK_ROOT}/
+
+CMD ["handler.lambda_handler"]

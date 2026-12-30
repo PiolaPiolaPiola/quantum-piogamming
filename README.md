@@ -103,6 +103,16 @@ python -m venv .venv
 .venv/Scripts/python scripts/braket-reference/generate.py   # writes tests/fixtures/braket-reference.json
 ```
 
+Braket verify Lambda, local only (no deployment). From the repo root:
+
+```bash
+.venv/Scripts/python -m pip install -r functions/braket-verify/requirements-dev.txt
+.venv/Scripts/python -m pytest functions/braket-verify   # handler vs fixtures, in-process
+docker build -t braket-verify:local functions/braket-verify
+docker run --rm -p 9000:8080 braket-verify:local         # Lambda runtime interface emulator
+BRAKET_VERIFY_URL=http://localhost:9000/2015-03-31/functions/function/invocations   .venv/Scripts/python -m pytest functions/braket-verify # same tests against the container
+```
+
 ## Status
 
 | Stage | Name | State |
