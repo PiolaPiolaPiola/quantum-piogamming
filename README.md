@@ -99,7 +99,7 @@ npm run test:db
 
 | Stage | Name | State |
 |---|---|---|
-| 0 | Foundations | In progress |
+| 0 | Foundations | Done |
 | 1 | Walk | In progress |
 | 2 | First challenge | Not started |
 | 3 | Vault and export | Not started |
