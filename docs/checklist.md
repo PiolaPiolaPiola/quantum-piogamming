@@ -41,7 +41,7 @@ Deadline for projects: 15 January 2027.
   - Portrait pending asset: a `piolaYellow` placeholder block stands in for the Piola portrait. Space opens the line of the box or the portal when its `!` bubble shows, skips the typing, then closes the box.
 - [ ] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`.
   - BLOCKED: needs the Amplify backend for `UserProfile` (no AWS credentials in agent runs).
-- [x] S1.7 Atlas v4 in the hub: the tile atlas schema accepts `blocking_cells` and no longer requires `collides`; `hub_tiles_autumn` and v3/v4 atlases all load. The hub map places `lamp_iron_lit` (1 × 3), `shop_brick_awning` (2 × 2) and `roof_timber_topdown` (2 × 2) from `hub_tiles_v4.json`, blocking only their `blocking_cells`. Done 2026-12-30.
+- [x] S1.7 Atlas v4 in the hub: the tile atlas schema accepts `blocking_cells` and no longer requires `collides`; `hub_tiles_autumn` and v3/v4 atlases all load. The hub map places `lamp_iron_lit` (1 × 3), `shop_brick_awning` (2 × 2) and `roof_timber_topdown` (2 × 2) from `hub_tiles_v4.json`, blocking only their `blocking_cells`. Done 2026-12-30, commit 78537d9.
   - Item added from the owner's request of 2026-12-30. `hub_tiles_v4.png` and `.json` are copied unchanged from `design/tileset-brief`; the v3 atlas is a test fixture (`tests/fixtures/atlases/`). Positions chosen by the agent, as no spec gave them: roof at (16, 10) on the blocked upper floor, shop at (10, 16) and lamp at (28, 16) in the plaza, clear of the arch path, the player start and the box.
 
 **Gate 1:** the player can walk the hub and finish the intro dialog.
