@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { UserProfileIntroStore } from '../../src/infrastructure/amplify/user-profile-intro-store';
 import { anonClient, PERMISSION_DENIED, signUpUser, type SignedInUser } from './support/local-backend';
 
 describe('user_profiles RLS', () => {
@@ -47,5 +48,14 @@ describe('user_profiles RLS', () => {
   it('rejects a client-supplied owner_id', async () => {
     const { error } = await other.client.from('user_profiles').insert({ owner_id: owner.id, gender: 'male' });
     expect(error).not.toBeNull();
+  });
+
+  it('stores the intro flag for the owner only (S1.6)', async () => {
+    const ownerStore = new UserProfileIntroStore(owner.client);
+    expect(await ownerStore.hasSeenIntro()).toBe(false);
+    await ownerStore.markIntroSeen();
+    expect(await ownerStore.hasSeenIntro()).toBe(true);
+    const { data } = await other.client.from('user_profiles').update({ intro_seen: false }).eq('owner_id', owner.id).select('*');
+    expect(data).toEqual([]);
   });
 });

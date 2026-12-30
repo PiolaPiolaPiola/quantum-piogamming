@@ -7,6 +7,7 @@ import {
   parseMapArea,
   parseMapPoint,
 } from '../../application/hub-map';
+import { completeIntro, introToPlay, type IntroSeenStore } from '../../application/piola-intro';
 import {
   INTERACTION_RANGE_TILES,
   PLAYER_HITBOX_PX,
@@ -53,9 +54,12 @@ export class HubScene extends Phaser.Scene {
   private world!: MovementWorld;
   private interactables: Interactable[] = [];
   private dialogOpen = false;
+  private introPlaying = false;
+  private readonly introStore: IntroSeenStore;
 
-  constructor() {
+  constructor(introStore: IntroSeenStore) {
     super(HubScene.KEY);
+    this.introStore = introStore;
   }
 
   create(): void {
@@ -120,16 +124,32 @@ export class HubScene extends Phaser.Scene {
     }
     const target = this.interactables.find(({ bubble }) => bubble.visible);
     if (!target) return;
+    this.openDialog([target.dialogKey]);
+  }
+
+  private openDialog(keys: readonly string[]): void {
     this.dialogOpen = true;
-    this.game.events.emit(UI_EVENTS.dialogOpen, target.dialogKey);
+    this.game.events.emit(UI_EVENTS.dialogOpen, keys);
+  }
+
+  private async playIntro(): Promise<void> {
+    const keys = await introToPlay(this.introStore);
+    if (keys.length === 0 || !this.scene.isActive()) return;
+    this.introPlaying = true;
+    this.openDialog(keys);
   }
 
   private connectDialog(): void {
     const onClosed = () => {
       this.dialogOpen = false;
+      if (!this.introPlaying) return;
+      this.introPlaying = false;
+      void completeIntro(this.introStore);
     };
     this.game.events.on(UI_EVENTS.dialogClosed, onClosed);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(UI_EVENTS.dialogClosed, onClosed));
+    // The overlay must listen before the intro opens, so wait for its create().
+    this.scene.get(UiScene.KEY).events.once(Phaser.Scenes.Events.CREATE, () => void this.playIntro());
     this.scene.launch(UiScene.KEY);
   }
 

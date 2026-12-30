@@ -39,9 +39,10 @@ Deadline for projects: 15 January 2027.
   - Range is `INTERACTION_RANGE_TILES` (2) from the object centre. The box and the portal are placeholder blocks until their sprites are wired.
 - [x] S1.5 `DialogBox` component: typewriter effect, text from i18n keys, Piola portrait. Done 2026-12-24, `fd02ee0`.
   - Portrait pending asset: a `piolaYellow` placeholder block stands in for the Piola portrait. Space opens the line of the box or the portal when its `!` bubble shows, skips the typing, then closes the box.
-- [ ] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`.
+- [ ] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`. Left open 2026-12-30: the code is on `stage/1-walk-s16`, but the game has no sign-in screen yet, so `main.ts` uses `MemoryIntroSeenStore` (once per page load).
+  - Migration `20261230000100_add_intro_seen_to_user_profiles.sql` adds `user_profiles.intro_seen` (boolean, default false). `UserProfileIntroStore` writes the flag to `user_profiles`; its policy test needs `aws amplifygen3 local run` and was not run in the agent session.
+  - BLOCKED: needs the sign-in flow and the trusted origin of the dev server before the flag is saved for real.
 - [ ] S1.7 Atlas v4 loads in the game: the tile atlas schema accepts `blocking_cells` (drops `collides`), and the hub map places the v4 pieces (`lamp_iron_lit`, `shop_brick_awning`, `roof_timber_topdown`) from `design/tiles/hub_tiles_v4.json`. Needs `design/tileset-brief` pushed first.
-  - BLOCKED: needs the Amplify backend for `UserProfile` (no AWS credentials in agent runs).
 
 **Gate 1:** the player can walk the hub and finish the intro dialog.
 
