@@ -1,5 +1,5 @@
 // npm run maps:build — writes public/maps/hub.json (Tiled JSON) from the hub layout v2 in
-// docs/briefs/hub-layout-v2.md and the v4 tile atlas. Runs on Node's built-in TypeScript type stripping.
+// docs/briefs/hub-layout-v2.md and the v5 tile atlas. Runs on Node's built-in TypeScript type stripping.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { COLLIDES_PROPERTY, HUB_LAYERS, HUB_OBJECTS, HUB_TILESETS } from '../src/application/hub-map.ts';

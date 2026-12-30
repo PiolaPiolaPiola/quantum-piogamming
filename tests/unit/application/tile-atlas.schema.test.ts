@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import hubAtlas from '../../../public/assets/tiles/hub_tiles_autumn.json';
 import v4Atlas from '../../../public/assets/tiles/hub_tiles_v4.json';
+import v5Atlas from '../../../public/assets/tiles/hub_tiles_v5.json';
+import { HUB_SPRITES } from '../../../src/application/hub-map';
 import v3Atlas from '../../fixtures/atlases/hub_tiles_v3.json';
 import tokens from '../../../design/quantum-piogamming-tokens.json';
 import { blockingCellIndexes, findTile, parseTileAtlas } from '../../../src/application/tile-atlas.schema';
@@ -77,6 +79,13 @@ describe('parseTileAtlas with blocking_cells (S1.7)', () => {
     expect(findTile(atlas, 'lamp_iron_lit')).toMatchObject({ w: 1, h: 3, blockingCells: [[0, 2]] });
     expect(findTile(atlas, 'shop_brick_awning')).toMatchObject({ w: 2, h: 2, blockingCells: [[0, 0], [1, 0], [1, 1]] });
     expect(findTile(atlas, 'roof_timber_topdown')).toMatchObject({ w: 2, h: 2, blockingCells: [[0, 0], [1, 0], [0, 1], [1, 1]] });
+  });
+
+  it('parses the v5 atlas: v4 tiles plus the chick and box sprites, 1 x 1 each', () => {
+    const atlas = parseTileAtlas(v5Atlas, TILE_SIZE);
+    const v4Names = parseTileAtlas(v4Atlas, TILE_SIZE).tiles.map((tile) => tile.name);
+    expect(atlas.tiles.map((tile) => tile.name)).toEqual([...v4Names, ...Object.values(HUB_SPRITES)]);
+    for (const sprite of Object.values(HUB_SPRITES)) expect(findTile(atlas, sprite)).toMatchObject({ w: 1, h: 1 });
   });
 
   it('reads collides as every cell blocking or none', () => {

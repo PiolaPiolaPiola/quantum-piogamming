@@ -6,8 +6,6 @@ const toNumber = (hex: string): number => Number.parseInt(hex.slice(1), 16);
 export const SCENE_COLORS = {
   piola: toNumber(tokens.color.commonEntities.piolaYellow.value),
   piolaOutline: toNumber(tokens.color.commonEntities.piolaOutline.value),
-  cardboard: toNumber(tokens.color.commonEntities.schrodingerCardboard.value),
-  halo: toNumber(tokens.color.commonEntities.schrodingerHalo.value),
   portal: toNumber(tokens.color.quantumUI.violet.value),
   portalGlow: toNumber(tokens.color.quantumUI.cyan.value),
   panel: toNumber(tokens.color.quantumUI.bgPanel.value),
