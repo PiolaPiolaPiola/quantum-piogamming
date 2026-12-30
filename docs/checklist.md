@@ -42,7 +42,8 @@ Deadline for projects: 15 January 2027.
 - [ ] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`. Left open 2026-12-30: the code is on `stage/1-walk-s16`, but the game has no sign-in screen yet, so `main.ts` uses `MemoryIntroSeenStore` (once per page load).
   - Migration `20261230000100_add_intro_seen_to_user_profiles.sql` adds `user_profiles.intro_seen` (boolean, default false). `UserProfileIntroStore` writes the flag to `user_profiles`; its policy test needs `aws amplifygen3 local run` and was not run in the agent session.
   - BLOCKED: needs the sign-in flow and the trusted origin of the dev server before the flag is saved for real.
-- [ ] S1.7 Atlas v4 loads in the game: the tile atlas schema accepts `blocking_cells` (drops `collides`), and the hub map places the v4 pieces (`lamp_iron_lit`, `shop_brick_awning`, `roof_timber_topdown`) from `design/tiles/hub_tiles_v4.json`. Needs `design/tileset-brief` pushed first.
+- [ ] S1.7 Atlas v4 in the hub: the tile atlas schema accepts `blocking_cells` and no longer requires `collides`; `hub_tiles_autumn` and v3/v4 atlases all load. The hub map places `lamp_iron_lit` (1 × 3), `shop_brick_awning` (2 × 2) and `roof_timber_topdown` (2 × 2) from `hub_tiles_v4.json`, blocking only their `blocking_cells`. Done 2026-12-30, commit 78537d9.
+  - Open 2026-12-30 (owner review): the lamp and the shopfront show in the browser at 1280×720; the roof was not seen on screen. Positions were chosen by the agent: roof (16, 10), shop (10, 16), lamp (28, 16). Change them in one place if the owner wants other spots.
 
 **Gate 1:** the player can walk the hub and finish the intro dialog.
 
