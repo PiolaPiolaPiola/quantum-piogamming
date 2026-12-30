@@ -39,7 +39,7 @@ Deadline for projects: 15 January 2027.
   - Range is `INTERACTION_RANGE_TILES` (2) from the object centre. The box and the portal are placeholder blocks until their sprites are wired.
 - [x] S1.5 `DialogBox` component: typewriter effect, text from i18n keys, Piola portrait. Done 2026-12-24, `fd02ee0`.
   - Portrait pending asset: a `piolaYellow` placeholder block stands in for the Piola portrait. Space opens the line of the box or the portal when its `!` bubble shows, skips the typing, then closes the box.
-- [x] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`. Done 2026-12-30.
+- [x] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`. Done 2026-12-30, `1db468b`.
   - Migration `20261230000100_add_intro_seen_to_user_profiles.sql` adds `user_profiles.intro_seen` (boolean, default false) and grants insert and update on it; the existing owner-only policies cover it. `npm run test:db` checks it on `postgres:17`. Three intro lines (`dialog.intro.*`) play when the hub opens, and the flag is set when the last line closes.
   - Open: the game has no sign-in screen yet, so `main.ts` wires `MemoryIntroSeenStore` (once per page load). `UserProfileIntroStore` writes the flag to `user_profiles`; its policy test needs `aws amplifygen3 local run` and was not run in the agent session.
 
