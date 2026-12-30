@@ -45,7 +45,7 @@ Deadline for projects: 15 January 2027.
 **Gate 1:** the player can walk the hub and finish the intro dialog.
 
 ## Stage 2 · First challenge (stage/2-first-challenge)
-- [x] S2.1 `domain/quantum/`: statevector simulator for 1–3 qubits with H, X, Z, CNOT. Tests for H·H = I. Done 2026-12-30 on `stage/4-acts`, pulled forward for S4.5 (D-30).
+- [x] S2.1 `domain/quantum/`: statevector simulator for 1–3 qubits with H, X, Z, CNOT. Tests for H·H = I. Done 2026-12-30, `83abc26` on `stage/4-acts`, pulled forward for S4.5 (D-30).
 - [ ] S2.2 Schrödinger box side quest. `isQuantumRandom: true` produces a 50/50 result and labels it in the UI.
 - [ ] S2.3 Coin challenge (Act 1): apply H twice and check the qubit returns to |0⟩.
 - [ ] S2.4 Challenge success calls `recordLearningEvent` and updates the node.
