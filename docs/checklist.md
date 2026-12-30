@@ -25,7 +25,7 @@ Deadline for projects: 15 January 2027.
     5. `npm run verify` and `npm run docs:check` pass before each commit, README stays in sync, blockers go under the item, and each run stops at the stage gate with a report.
 
 **Gate 0:** `npm run verify` passes. Amplify sandbox deploys. Proof file exists.
-  - ACCEPTED BY THE OWNER (2026-12-24) with the local Postgres tests (`npm run test:db`) as the evidence for the RLS and function rules. The Amplify items above (S0.2, S0.3, S0.5 notes) stay open and are not closed by this acceptance.
+  - ACCEPTED BY THE OWNER (2026-12-29). Evidence: `npm run verify` passes on `stage/0-foundations` (lint ignores the untracked `tools/` folder, commit `a2205b8`); the local Gen 3 stack runs (`docs/proof/s0.3-local-status.txt`); the policy tests pass 26 of 26 (`docs/proof/s0.3-test-policies.clean.txt`); the Agent Toolkit proof is in `docs/proof/aws-skill-installed.png`. The "Amplify sandbox deploys" criterion is met by the local stack, not a cloud sandbox: the owner chose not to deploy to the cloud at this gate. The earlier acceptance (2026-12-24, local Postgres tests) still stands.
 
 ## Stage 1 · Walk (stage/1-walk)
 - [ ] S1.0 Assets for the walk stage: player and NPC sprites on `stage/1-assets` (`design/sprites/`), and the hub tileset `design/tiles/hub_tiles_autumn.png` with its atlas, on `design/tileset-brief`. Waiting for the owner to merge both.
