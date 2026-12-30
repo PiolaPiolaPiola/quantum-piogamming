@@ -44,6 +44,8 @@ Deadline for projects: 15 January 2027.
   - BLOCKED: needs the sign-in flow and the trusted origin of the dev server before the flag is saved for real.
 - [ ] S1.7 Atlas v4 in the hub: the tile atlas schema accepts `blocking_cells` and no longer requires `collides`; `hub_tiles_autumn` and v3/v4 atlases all load. The hub map places `lamp_iron_lit` (1 × 3), `shop_brick_awning` (2 × 2) and `roof_timber_topdown` (2 × 2) from `hub_tiles_v4.json`, blocking only their `blocking_cells`. Done 2026-12-30, commit 78537d9.
   - Open 2026-12-30 (owner review): the lamp and the shopfront show in the browser at 1280×720; the roof was not seen on screen. Positions were chosen by the agent: roof (16, 10), shop (10, 16), lamp (28, 16). Change them in one place if the owner wants other spots.
+- [ ] S1.8 Hub layout v2 from `docs/briefs/hub-layout-v2.md`: `public/maps/hub.json` built by `npm run maps:build` from atlas v4 only (48 × 32 tiles, ground, walls and objects layers), rendered in the browser at 1280×720, Piola's collisions match the atlas `blocking_cells`. Full-map capture in `docs/proof/s1.8-hub-full-map.png`, next to the reference `docs/proof/s1.8-reference-hub-bg-autumn-town.jpeg`. Done 2026-12-30.
+  - Open for owner review: the coordinates are the brief's first estimate. Agent changes: the arch moved from (36, 13) to (36, 15) and the portal from (37, 14) to (37, 16), because the wall at rows 16-17 closed the passage; the barrel moved from (27, 19) to (28, 19), off the timber house. Gaps the brief left open were filled as listed in `docs/reports/2026-12-30-s18.md`.
 
 **Gate 1:** the player can walk the hub and finish the intro dialog.
 

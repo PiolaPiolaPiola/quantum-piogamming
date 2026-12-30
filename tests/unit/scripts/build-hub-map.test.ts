@@ -1,49 +1,55 @@
 import { describe, expect, it } from 'vitest';
 import hubMap from '../../../public/maps/hub.json';
-import hubAtlas from '../../../public/assets/tiles/hub_tiles_autumn.json';
 import v4Atlas from '../../../public/assets/tiles/hub_tiles_v4.json';
 import { buildHubMap, formatMap } from '../../../scripts/build-hub-map';
 import { HUB_LAYERS, HUB_OBJECTS, HUB_TILESETS } from '../../../src/application/hub-map';
-import { atlasCellIndex, parseTileAtlas, type TileAtlas } from '../../../src/application/tile-atlas.schema';
+import { atlasCellIndex, findTile, parseTileAtlas } from '../../../src/application/tile-atlas.schema';
 
-// Spec v1 (2026-12-24) from docs/briefs/stage-1-devin.md, in tiles.
+// Layout v2 (2026-12-30) from docs/briefs/hub-layout-v2.md, in tiles.
 const WIDTH = 48;
 const HEIGHT = 32;
 const TILE = 32;
-const inArch = (col: number, row: number) => col >= 30 && col <= 31 && row >= 13 && row <= 15;
-// S1.7 v4 pieces: top-left tile and the map cells their blocking_cells cover.
-const V4_PIECES = [
-  { name: 'roof_timber_topdown', at: [16, 10], blocks: [[16, 10], [17, 10], [16, 11], [17, 11]] },
-  { name: 'shop_brick_awning', at: [10, 16], blocks: [[10, 16], [11, 16], [11, 17]] },
-  { name: 'lamp_iron_lit', at: [28, 16], blocks: [[28, 18]] },
+const BUILDING_BAND_LAST_ROW = 17;
+const STREET_ROWS = { first: 20, last: 27 };
+const ARCH_PASSAGE = ['37,16', '37,17'];
+// Pieces that stand whole on the walls layer, with their top-left tile.
+const PIECES: [string, number, number][] = [
+  ['tree_autumn_large', 38, 0],
+  ['tree_autumn_large', 43, 0],
+  ['shop_brick_awning', 0, 18],
+  ['mid_brick_door', 12, 18],
+  ['timber_facade_door', 22, 18],
+  ['gate_stone_arch', 36, 15],
+  ['crates_stack', 29, 18],
+  ['crate_wood', 31, 19],
+  ['barrel_wood', 28, 19],
+  ['crates_stack', 42, 18],
+  ['crate_wood', 44, 19],
+  ['lamp_iron_lit', 4, 20],
+  ['lamp_iron_lit', 44, 20],
+  ['sign_board_blank', 9, 20],
+  ['bush_autumn', 0, 26],
+  ['bush_autumn', 44, 26],
 ];
-const pieceBlocks = new Set(V4_PIECES.flatMap((piece) => piece.blocks.map(([col, row]) => `${col},${row}`)));
-const isBlocked = (col: number, row: number) =>
-  (row <= 15 && !inArch(col, row)) || row >= 30 || pieceBlocks.has(`${col},${row}`);
 
-const atlases = new Map<string, TileAtlas>([
-  [HUB_TILESETS.base, parseTileAtlas(hubAtlas, TILE)],
-  [HUB_TILESETS.props, parseTileAtlas(v4Atlas, TILE)],
-]);
+const atlas = parseTileAtlas(v4Atlas, TILE);
+const [tileset] = hubMap.tilesets;
+if (!tileset) throw new Error('hub.json has no tileset');
 
 interface CellInfo {
   name: string;
   blocks: boolean;
 }
 
-// gid of every sheet cell that belongs to a named atlas tile, in every tileset of the map.
+// gid of every sheet cell that belongs to a named atlas tile.
 const cellByGid = new Map<number, CellInfo>(
-  hubMap.tilesets.flatMap((tileset) => {
-    const atlas = atlases.get(tileset.name);
-    if (!atlas) throw new Error(`Unknown tileset ${tileset.name}`);
-    return atlas.tiles.flatMap((tile) =>
-      Array.from({ length: tile.w * tile.h }, (_, i): [number, CellInfo] => {
-        const [dx, dy] = [i % tile.w, Math.floor(i / tile.w)];
-        const blocks = tile.blockingCells.some(([bx, by]) => bx === dx && by === dy);
-        return [tileset.firstgid + atlasCellIndex(atlas, tile, dx, dy), { name: tile.name, blocks }];
-      }),
-    );
-  }),
+  atlas.tiles.flatMap((tile) =>
+    Array.from({ length: tile.w * tile.h }, (_, i): [number, CellInfo] => {
+      const [dx, dy] = [i % tile.w, Math.floor(i / tile.w)];
+      const blocks = tile.blockingCells.some(([bx, by]) => bx === dx && by === dy);
+      return [tileset.firstgid + atlasCellIndex(atlas, tile, dx, dy), { name: tile.name, blocks }];
+    }),
+  ),
 );
 
 function layerData(name: string): number[] {
@@ -52,16 +58,36 @@ function layerData(name: string): number[] {
   return layer.data;
 }
 
-function objectTile(name: string) {
+const walls = layerData(HUB_LAYERS.walls);
+const wallCell = (col: number, row: number) => cellByGid.get(walls[row * WIDTH + col] ?? 0);
+const isBlocked = (col: number, row: number) => wallCell(col, row)?.blocks ?? false;
+
+function objectTile(name: string): [number, number] {
   const objects = hubMap.layers.find((layer) => layer.name === HUB_LAYERS.objects);
   const object = objects && 'objects' in objects ? objects.objects.find((o) => o.name === name) : undefined;
   if (!object) throw new Error(`No object ${name}`);
   return [Math.floor(object.x / TILE), Math.floor(object.y / TILE)];
 }
 
+// Cells Piola can walk to from the start, four directions, inside the map.
+function reachableFrom([startCol, startRow]: [number, number]): Set<string> {
+  const seen = new Set<string>([`${startCol},${startRow}`]);
+  const queue: [number, number][] = [[startCol, startRow]];
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const [col, row] = next;
+    for (const [c, r] of [[col + 1, row], [col - 1, row], [col, row + 1], [col, row - 1]] as const) {
+      const key = `${c},${r}`;
+      if (c < 0 || r < 0 || c >= WIDTH || r >= HEIGHT || seen.has(key) || isBlocked(c, r)) continue;
+      seen.add(key);
+      queue.push([c, r]);
+    }
+  }
+  return seen;
+}
+
 describe('public/maps/hub.json', () => {
   it('matches npm run maps:build output', () => {
-    expect(formatMap(buildHubMap(hubAtlas, v4Atlas))).toBe(formatMap(hubMap));
+    expect(formatMap(buildHubMap(v4Atlas))).toBe(formatMap(hubMap));
   });
 
   it('is 48 x 32 tiles of 32 px with ground, walls and objects layers', () => {
@@ -73,47 +99,57 @@ describe('public/maps/hub.json', () => {
     ]);
   });
 
-  it('uses only atlas tiles and fills the whole ground layer', () => {
+  it('uses only atlas v4 tiles and fills the whole ground layer', () => {
+    expect(hubMap.tilesets.map(({ name }) => name)).toEqual([HUB_TILESETS.town]);
     const ground = layerData(HUB_LAYERS.ground);
     expect(ground).toHaveLength(WIDTH * HEIGHT);
     expect(ground.every((gid) => cellByGid.has(gid))).toBe(true);
-    expect(layerData(HUB_LAYERS.walls).every((gid) => gid === 0 || cellByGid.has(gid))).toBe(true);
+    expect(walls.every((gid) => gid === 0 || cellByGid.has(gid))).toBe(true);
   });
 
-  it('blocks the edge, the building band, the bottom wall and the v4 blocking cells only', () => {
-    const walls = layerData(HUB_LAYERS.walls);
-    for (let row = 0; row < HEIGHT; row++) {
-      for (let col = 0; col < WIDTH; col++) {
-        const cell = cellByGid.get(walls[row * WIDTH + col] ?? 0);
-        expect({ col, row, collides: cell?.blocks ?? false }).toEqual({ col, row, collides: isBlocked(col, row) });
-      }
-    }
-  });
-
-  it('marks every blocking sheet cell with the collides property, in both tilesets', () => {
-    expect(hubMap.tilesets.map((tileset) => tileset.name)).toEqual([HUB_TILESETS.base, HUB_TILESETS.props]);
-    const marked = hubMap.tilesets.flatMap((tileset) => tileset.tiles.map((tile) => tile.id + tileset.firstgid));
+  it('marks exactly the atlas blocking cells with the collides property', () => {
+    const marked = tileset.tiles.map((tile) => tile.id + tileset.firstgid);
     const blocking = [...cellByGid].filter(([, cell]) => cell.blocks).map(([gid]) => gid);
     expect(marked.sort((a, b) => a - b)).toEqual(blocking.sort((a, b) => a - b));
   });
 
-  it('places the three v4 pieces whole on the walls layer', () => {
-    const walls = layerData(HUB_LAYERS.walls);
-    for (const { name, at } of V4_PIECES) {
-      const tile = atlases.get(HUB_TILESETS.props)?.tiles.find((candidate) => candidate.name === name);
-      if (!tile) throw new Error(`No v4 tile ${name}`);
+  it('places every listed piece whole at its tile', () => {
+    for (const [name, col, row] of PIECES) {
+      const tile = findTile(atlas, name);
       for (let dy = 0; dy < tile.h; dy++) {
         for (let dx = 0; dx < tile.w; dx++) {
-          const gid = walls[((at[1] ?? 0) + dy) * WIDTH + (at[0] ?? 0) + dx] ?? 0;
-          expect(cellByGid.get(gid)?.name).toBe(name);
+          const expected = tileset.firstgid + atlasCellIndex(atlas, tile, dx, dy);
+          expect([name, col + dx, row + dy, walls[(row + dy) * WIDTH + col + dx]]).toEqual([name, col + dx, row + dy, expected]);
         }
       }
     }
   });
 
-  it('places the player start, the box and the portal on their spec tiles', () => {
+  it('blocks the right wall column and the hedge row', () => {
+    for (let row = 4; row <= STREET_ROWS.last; row++) expect({ row, blocked: isBlocked(WIDTH - 1, row) }).toEqual({ row, blocked: true });
+    for (let col = 0; col < WIDTH; col++) expect({ col, blocked: isBlocked(col, HEIGHT - 1) }).toEqual({ col, blocked: true });
+  });
+
+  it('keeps the street open except the blocking cells of its props', () => {
+    for (let row = STREET_ROWS.first; row <= STREET_ROWS.last; row++) {
+      for (let col = 0; col < WIDTH - 1; col++) {
+        const cell = wallCell(col, row);
+        if (cell?.blocks) expect(['lamp_iron_lit', 'sign_board_blank', 'bush_autumn']).toContain(cell.name);
+      }
+    }
+  });
+
+  it('lets Piola reach the building band only through the arch passage', () => {
+    const reachable = reachableFrom(objectTile(HUB_OBJECTS.playerStart));
+    const intoBuildings = [...reachable].filter((key) => Number(key.split(',')[1]) <= BUILDING_BAND_LAST_ROW);
+    expect(intoBuildings.sort()).toEqual(ARCH_PASSAGE);
+    expect(reachable.has(objectTile(HUB_OBJECTS.schrodingerBox).join(','))).toBe(true);
+    expect(reachable.has(objectTile(HUB_OBJECTS.gatePortal).join(','))).toBe(true);
+  });
+
+  it('places the player start, the box and the portal on their layout tiles', () => {
     expect(objectTile(HUB_OBJECTS.playerStart)).toEqual([24, 22]);
     expect(objectTile(HUB_OBJECTS.schrodingerBox)).toEqual([32, 21]);
-    expect(objectTile(HUB_OBJECTS.gatePortal)).toEqual([30, 13]);
+    expect(objectTile(HUB_OBJECTS.gatePortal)).toEqual([37, 16]);
   });
 });

@@ -9,7 +9,7 @@ export const HUB_OBJECTS = {
 } as const;
 export const COLLIDES_PROPERTY = 'collides';
 // Tileset names inside hub.json; the scenes load each sheet under the same key.
-export const HUB_TILESETS = { base: 'hub_tiles_autumn', props: 'hub_tiles_v4' } as const;
+export const HUB_TILESETS = { town: 'hub_tiles_v4' } as const;
 
 const mapPointSchema = z.object({ x: z.number(), y: z.number() });
 const mapAreaSchema = mapPointSchema.extend({ width: z.number().positive(), height: z.number().positive() });
