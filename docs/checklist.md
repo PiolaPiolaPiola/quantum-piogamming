@@ -46,7 +46,7 @@ Deadline for projects: 15 January 2027.
 **Gate 1:** the player can walk the hub and finish the intro dialog.
 
 ## Stage 2 · First challenge (stage/2-first-challenge)
-- [ ] S2.1 `domain/quantum/`: statevector simulator for 1–3 qubits with H, X, Z, CNOT. Tests for H·H = I.
+- [x] S2.1 `domain/quantum/`: statevector simulator for 1–3 qubits with H, X, Z, CNOT. Tests for H·H = I. Done 2026-12-30, `83abc26` on `stage/4-acts`, pulled forward for S4.5 (D-30).
 - [ ] S2.2 Schrödinger box side quest. `isQuantumRandom: true` produces a 50/50 result and labels it in the UI.
 - [ ] S2.3 Coin challenge (Act 1): apply H twice and check the qubit returns to |0⟩.
 - [ ] S2.4 Challenge success calls `recordLearningEvent` and updates the node.
@@ -69,6 +69,7 @@ Deadline for projects: 15 January 2027.
 - [ ] S4.3 Act 2 Bletchley: narrated, with one optional classical logic challenge.
 - [ ] S4.4 Act 3 Quantum idea: circuit builder with H, X, CNOT. Grover challenge with 4 items and one iteration.
 - [ ] S4.5 Act 4 Cryo lab: Bell state challenge. Verification Lambda with Braket `LocalSimulator`. Blocked until ADR-004 Python runtime is confirmed. Add a test that the browser simulator and `LocalSimulator` agree.
+  - Pre-Gate 3 parts 1 to 5 done 2026-12-30 on `stage/4-acts` (D-30), `83abc26` to `945f6c1`: statevector core, Zod contract, Braket reference fixtures, agreement test, verify handler and container (local tests only). Still open: the Bell state challenge in the Cryo lab, and the AWS deployment, which needs the owner's go-ahead.
 - [ ] S4.6 Final portal, Coming Soon.
 
 **Gate 4:** all four acts are playable from the act files.

@@ -95,13 +95,31 @@ Database tests without Amplify (requires Docker): migrations and RLS on `postgre
 npm run test:db
 ```
 
+Braket reference fixtures (Python 3.13; Braket `LocalSimulator` runs locally, no AWS account or credentials):
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -r scripts/braket-reference/requirements.txt   # .venv/bin/python on macOS and Linux
+.venv/Scripts/python scripts/braket-reference/generate.py   # writes tests/fixtures/braket-reference.json
+```
+
+Braket verify Lambda, local only (no deployment). From the repo root:
+
+```bash
+.venv/Scripts/python -m pip install -r functions/braket-verify/requirements-dev.txt
+.venv/Scripts/python -m pytest functions/braket-verify   # handler vs fixtures, in-process
+docker build -t braket-verify:local functions/braket-verify
+docker run --rm -p 9000:8080 braket-verify:local         # Lambda runtime interface emulator
+BRAKET_VERIFY_URL=http://localhost:9000/2015-03-31/functions/function/invocations   .venv/Scripts/python -m pytest functions/braket-verify # same tests against the container
+```
+
 ## Status
 
 | Stage | Name | State |
 |---|---|---|
 | 0 | Foundations | Done |
 | 1 | Walk | In progress |
-| 2 | First challenge | Not started |
+| 2 | First challenge | In progress |
 | 3 | Vault and export | Not started |
 | 4 | Acts 2 to 4 | Not started |
 | 5 | Polish and submission | Not started |

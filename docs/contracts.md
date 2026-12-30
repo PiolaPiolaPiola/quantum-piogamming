@@ -84,6 +84,16 @@ Granted to `authenticated` only. It runs as `security definer` and scopes every 
 ## Client-side Zod schema
 The Zod schema (`src/application/learning-event.schema.ts`) mirrors the rules above. `tests/contracts/learning-event.contract.test.ts` reads the SQL migrations and fails if an enum, pattern, length, threshold or catalog entry differs between the layers.
 
+## Braket verification request (Lambda, D-30)
+JSON body sent to the optional verification Lambda. Zod schema: `src/application/verification-request.schema.ts`; the Python handler in `functions/braket-verify/` mirrors it; the few differences are listed at the top of `handler.py`. Response: `{ "qubits": n, "amplitudes": [[re, im], ...] }` with status 200, or `{ "error": "..." }` with status 400.
+```json
+{ "qubits": 2, "gates": [{ "gate": "H", "target": 0 }, { "gate": "CNOT", "control": 0, "target": 1 }], "shots": 100 }
+```
+- `qubits`: integer, 1 to 3. Qubit 0 is the most significant bit of the basis index, as in Braket.
+- `gates`: at most 20. Each is `{ "gate": "H" | "X" | "Z", "target" }` or `{ "gate": "CNOT", "control", "target" }`, with qubit indices from 0 to `qubits - 1` and `control` different from `target`.
+- `shots`: integer, 1 to 1000.
+- Unknown fields are rejected at every level.
+
 ## Act template (JSON in `src/domain/acts/`)
 ```json
 {
