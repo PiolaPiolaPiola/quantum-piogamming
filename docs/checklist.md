@@ -40,6 +40,7 @@ Deadline for projects: 15 January 2027.
 - [x] S1.5 `DialogBox` component: typewriter effect, text from i18n keys, Piola portrait. Done 2026-12-24, `fd02ee0`.
   - Portrait pending asset: a `piolaYellow` placeholder block stands in for the Piola portrait. Space opens the line of the box or the portal when its `!` bubble shows, skips the typing, then closes the box.
 - [ ] S1.6 Piola intro dialog runs once. The seen flag is stored in `UserProfile`.
+- [ ] S1.7 Atlas v4 loads in the game: the tile atlas schema accepts `blocking_cells` (drops `collides`), and the hub map places the v4 pieces (`lamp_iron_lit`, `shop_brick_awning`, `roof_timber_topdown`) from `design/tiles/hub_tiles_v4.json`. Needs `design/tileset-brief` pushed first.
   - BLOCKED: needs the Amplify backend for `UserProfile` (no AWS credentials in agent runs).
 
 **Gate 1:** the player can walk the hub and finish the intro dialog.
