@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import hubMap from '../../../public/maps/hub.json';
-import v6Atlas from '../../../public/assets/tiles/hub_tiles_v6.json';
+import v7Atlas from '../../../public/assets/tiles/hub_tiles_v7.json';
 import { buildHubMap, formatMap } from '../../../scripts/build-hub-map';
 import { HUB_LAYERS, HUB_OBJECTS, HUB_TILESETS } from '../../../src/application/hub-map';
 import { atlasCellIndex, findTile, parseTileAtlas } from '../../../src/application/tile-atlas.schema';
@@ -40,7 +40,7 @@ const PIECES: [string, number, number][] = [
   ['bush_autumn', 44, 26],
 ];
 
-const atlas = parseTileAtlas(v6Atlas, TILE);
+const atlas = parseTileAtlas(v7Atlas, TILE);
 const [tileset] = hubMap.tilesets;
 if (!tileset) throw new Error('hub.json has no tileset');
 
@@ -110,7 +110,7 @@ function reachableFrom([startCol, startRow]: [number, number]): Set<string> {
 
 describe('public/maps/hub.json', () => {
   it('matches npm run maps:build output', () => {
-    expect(formatMap(buildHubMap(v6Atlas))).toBe(formatMap(hubMap));
+    expect(formatMap(buildHubMap(v7Atlas))).toBe(formatMap(hubMap));
   });
 
   it('is 48 x 32 tiles of 32 px with ground, walls and objects layers', () => {
@@ -122,7 +122,7 @@ describe('public/maps/hub.json', () => {
     ]);
   });
 
-  it('uses only atlas v6 tiles and fills the whole ground layer', () => {
+  it('uses only atlas v7 tiles and fills the whole ground layer', () => {
     expect(hubMap.tilesets.map(({ name }) => name)).toEqual([HUB_TILESETS.town]);
     const ground = layerData(HUB_LAYERS.ground);
     expect(ground).toHaveLength(WIDTH * HEIGHT);

@@ -191,10 +191,10 @@ function scatterLeaves(walls: Grid, atlas: TileAtlas): void {
 // Passable floor under everything; the slate shows behind the gables, the trees and the caps.
 function buildGround(atlas: TileAtlas): Grid {
   const grid = createGrid();
-  fill(grid, atlas, 'ground_cobble_light', { col: 0, row: 0, w: MAP.w, h: MAP.h });
+  fill(grid, atlas, 'ground_cobble_street', { col: 0, row: 0, w: MAP.w, h: MAP.h });
   fill(grid, atlas, SLATE, ROOFS);
   fill(grid, atlas, SLATE, { col: 0, row: CAPS_ROW, w: BACK_WALL.col, h: STACK_ROW - CAPS_ROW });
-  fill(grid, atlas, 'ground_sidewalk', SIDEWALK);
+  fill(grid, atlas, 'ground_cobble_street', SIDEWALK);
   fill(grid, atlas, 'ground_curb', CURB);
   return grid;
 }
