@@ -13,6 +13,11 @@
     "hub": {
       "schrodingerBox": "A closed box. Is there a cat inside? Until you open it, you do not know.",
       "gatePortal": "The portal to the eras. It is still switched off."
+    },
+    "intro": {
+      "welcome": "Hi! I am Piola. I will be with you on this trip through the quantum world.",
+      "move": "Move with the arrow keys.",
+      "interact": "When you see a \"!\", walk up and press Space to take a look."
     }
   },
   "auth": {

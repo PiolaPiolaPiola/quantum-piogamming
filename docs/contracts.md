@@ -40,6 +40,7 @@ Unique: `(owner_id, concept_id)`.
 | `xp` | integer | Default 0, never negative |
 | `unlocked_node_ids` | uuid[] | Default empty |
 | `badges` | text[] | Default empty |
+| `intro_seen` | boolean | Default false. The owner sets it to true when the Piola intro ends (S1.6) |
 | `created_at`, `updated_at` | timestamptz | Set by the database |
 
 ## journal_entries

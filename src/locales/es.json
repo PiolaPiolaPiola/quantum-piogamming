@@ -13,6 +13,11 @@
     "hub": {
       "schrodingerBox": "Una caja cerrada. ¿Hay un gato dentro? Mientras no la abras, no lo sabes.",
       "gatePortal": "El portal a las eras. Todavía está apagado."
+    },
+    "intro": {
+      "welcome": "¡Hola! Soy Piola. Te voy a acompañar en este viaje por el mundo cuántico.",
+      "move": "Muévete con las flechas del teclado.",
+      "interact": "Cuando veas un «!», acércate y pulsa Espacio para mirar."
     }
   },
   "auth": {
