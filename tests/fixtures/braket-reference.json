@@ -1,0 +1,770 @@
+{
+  "generator": "scripts/braket-reference/generate.py",
+  "simulator": "LocalSimulator('braket_sv')",
+  "braketSdkVersion": "1.129.0",
+  "defaultSimulatorVersion": "1.43.4",
+  "qubitOrder": "qubit 0 is the most significant bit of the basis index",
+  "amplitudeFormat": "[re, im]",
+  "circuits": [
+    {
+      "name": "h",
+      "request": {
+        "qubits": 1,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.707106781187,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "h_h_is_identity",
+      "request": {
+        "qubits": 1,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "x",
+      "request": {
+        "qubits": 1,
+        "gates": [
+          {
+            "gate": "X",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "minus_from_x_h",
+      "request": {
+        "qubits": 1,
+        "gates": [
+          {
+            "gate": "X",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          -0.707106781187,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "minus_from_h_z",
+      "request": {
+        "qubits": 1,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "Z",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          -0.707106781187,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "h_z_h_is_x",
+      "request": {
+        "qubits": 1,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "Z",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "bell_phi_plus",
+      "request": {
+        "qubits": 2,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 1
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.707106781187,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "bell_phi_minus",
+      "request": {
+        "qubits": 2,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "Z",
+            "target": 0
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 1
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.707106781187,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "bell_psi_plus",
+      "request": {
+        "qubits": 2,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "X",
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 1
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "bell_psi_minus",
+      "request": {
+        "qubits": 2,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "Z",
+            "target": 0
+          },
+          {
+            "gate": "X",
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 1
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          -0.707106781187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "cnot_control_1_target_0",
+      "request": {
+        "qubits": 2,
+        "gates": [
+          {
+            "gate": "X",
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 1,
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "empty_three_qubits",
+      "request": {
+        "qubits": 3,
+        "gates": [],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "h_on_qubit_0_of_3",
+      "request": {
+        "qubits": 3,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "uniform_three_qubits",
+      "request": {
+        "qubits": 3,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 1
+          },
+          {
+            "gate": "H",
+            "target": 2
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "ghz",
+      "request": {
+        "qubits": 3,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 1,
+            "target": 2
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.707106781187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.707106781187,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "mixed_three_qubits",
+      "request": {
+        "qubits": 3,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 1
+          },
+          {
+            "gate": "Z",
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 2
+          },
+          {
+            "gate": "X",
+            "target": 2
+          },
+          {
+            "gate": "H",
+            "target": 2
+          },
+          {
+            "gate": "CNOT",
+            "control": 2,
+            "target": 1
+          },
+          {
+            "gate": "Z",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          -0.353553390593,
+          0.0
+        ],
+        [
+          -0.353553390593,
+          0.0
+        ],
+        [
+          -0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          0.353553390593,
+          0.0
+        ],
+        [
+          -0.353553390593,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "twenty_gates",
+      "request": {
+        "qubits": 3,
+        "gates": [
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 2
+          },
+          {
+            "gate": "Z",
+            "target": 2
+          },
+          {
+            "gate": "X",
+            "target": 1
+          },
+          {
+            "gate": "H",
+            "target": 2
+          },
+          {
+            "gate": "CNOT",
+            "control": 1,
+            "target": 0
+          },
+          {
+            "gate": "Z",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 2,
+            "target": 1
+          },
+          {
+            "gate": "X",
+            "target": 0
+          },
+          {
+            "gate": "H",
+            "target": 0
+          },
+          {
+            "gate": "Z",
+            "target": 1
+          },
+          {
+            "gate": "CNOT",
+            "control": 0,
+            "target": 1
+          },
+          {
+            "gate": "H",
+            "target": 2
+          },
+          {
+            "gate": "X",
+            "target": 2
+          },
+          {
+            "gate": "CNOT",
+            "control": 2,
+            "target": 0
+          },
+          {
+            "gate": "Z",
+            "target": 2
+          },
+          {
+            "gate": "H",
+            "target": 1
+          },
+          {
+            "gate": "H",
+            "target": 0
+          }
+        ],
+        "shots": 100
+      },
+      "amplitudes": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ]
+}

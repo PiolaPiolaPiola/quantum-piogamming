@@ -8,3 +8,8 @@ dist/
 
 .secrets/
 /amplify.local.json
+
+# Python (Braket reference and verify Lambda)
+__pycache__/
+.pytest_cache/
+.venv*/

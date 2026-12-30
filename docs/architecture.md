@@ -61,12 +61,14 @@ src/
   locales/          es.json, en.json
 design/             tokens and asset naming
 scripts/            docs:check and maps:build (Node type stripping)
+  braket-reference/ Python: Braket LocalSimulator reference fixtures (no AWS calls)
 docs/               checklist, architecture, contracts, decisions, reports
 tests/
   unit/             unit tests, run by npm run verify
   contracts/        Zod rules vs SQL migrations, run by npm run verify
   policies/         RLS tests against the local Data API (npm run test:policies)
   db/               migrations and RLS on postgres:17 in Docker, stubbed auth (npm run test:db)
+  fixtures/         braket-reference.json, written by scripts/braket-reference/generate.py
 ```
 
 ## Cost notes (for the article)

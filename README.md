@@ -95,6 +95,14 @@ Database tests without Amplify (requires Docker): migrations and RLS on `postgre
 npm run test:db
 ```
 
+Braket reference fixtures (Python 3.13; Braket `LocalSimulator` runs locally, no AWS account or credentials):
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -r scripts/braket-reference/requirements.txt   # .venv/bin/python on macOS and Linux
+.venv/Scripts/python scripts/braket-reference/generate.py   # writes tests/fixtures/braket-reference.json
+```
+
 ## Status
 
 | Stage | Name | State |
