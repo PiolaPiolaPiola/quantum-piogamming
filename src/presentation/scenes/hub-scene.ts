@@ -15,7 +15,7 @@ import {
 } from '../../domain/gameplay.config';
 import { isWithinRange } from '../../domain/interaction';
 import { directionFromKeys, movePlayer, type BlockedCell, type MovementWorld, type Point } from '../../domain/movement';
-import { HUB_MAP, HUB_TILESET } from '../assets/tilesets';
+import { HUB_MAP, HUB_TILESET_IMAGES } from '../assets/tilesets';
 import { InteractBubble } from '../components/interact-bubble';
 import { UI_EVENTS } from '../events';
 import { BASE_PIXEL_SCALE, TILE_SIZE_PX } from '../pixel-art';
@@ -90,10 +90,13 @@ export class HubScene extends Phaser.Scene {
   }
 
   private createLayers(map: Phaser.Tilemaps.Tilemap): Phaser.Tilemaps.TilemapLayer {
-    const tileset = map.addTilesetImage(HUB_TILESET.key, HUB_TILESET.key);
-    if (!tileset) throw new Error(`Tileset "${HUB_TILESET.key}" is not in map "${HUB_MAP.key}"`);
-    map.createLayer(HUB_LAYERS.ground, tileset);
-    const walls = map.createLayer(HUB_LAYERS.walls, tileset);
+    const tilesets = HUB_TILESET_IMAGES.map(({ key }) => {
+      const tileset = map.addTilesetImage(key, key);
+      if (!tileset) throw new Error(`Tileset "${key}" is not in map "${HUB_MAP.key}"`);
+      return tileset;
+    });
+    map.createLayer(HUB_LAYERS.ground, tilesets);
+    const walls = map.createLayer(HUB_LAYERS.walls, tilesets);
     if (!walls) throw new Error(`Layer "${HUB_LAYERS.walls}" is not in map "${HUB_MAP.key}"`);
     return walls.setCollisionByProperty({ [COLLIDES_PROPERTY]: true });
   }

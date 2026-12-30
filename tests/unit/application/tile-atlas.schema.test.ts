@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import hubAtlas from '../../../public/assets/tiles/hub_tiles_autumn.json';
+import v4Atlas from '../../../public/assets/tiles/hub_tiles_v4.json';
+import v3Atlas from '../../fixtures/atlases/hub_tiles_v3.json';
 import tokens from '../../../design/quantum-piogamming-tokens.json';
-import { findTile, parseTileAtlas } from '../../../src/application/tile-atlas.schema';
+import { blockingCellIndexes, findTile, parseTileAtlas } from '../../../src/application/tile-atlas.schema';
 
 const TILE_SIZE = tokens.assets.tileSizePx;
 
@@ -29,6 +31,7 @@ function atlasWith(tiles: unknown[], tileSize = TILE_SIZE) {
 }
 
 const groundTile = { name: 'ground_a', col: 0, row: 0, w: 1, h: 1, x: 0, y: 0, collides: false };
+const cellTile = { name: 'crates', col: 0, row: 0, w: 2, h: 2, x: 0, y: 0, blocking_cells: [[0, 0]] };
 
 describe('parseTileAtlas', () => {
   it('parses the hub atlas and lists its 16 tiles', () => {
@@ -54,6 +57,47 @@ describe('parseTileAtlas', () => {
     expect(() => parseTileAtlas(atlasWith([groundTile, groundTile]), TILE_SIZE)).toThrow(/unique/);
     const wide = { ...groundTile, col: 7, x: 7 * TILE_SIZE, w: 2 };
     expect(() => parseTileAtlas(atlasWith([wide]), TILE_SIZE)).toThrow(/columns/);
+  });
+});
+
+describe('parseTileAtlas with blocking_cells (S1.7)', () => {
+  const V4_PIECES = ['lamp_iron_lit', 'shop_brick_awning', 'roof_timber_topdown'];
+
+  it('parses the v3 atlas without collides', () => {
+    const atlas = parseTileAtlas(v3Atlas, TILE_SIZE);
+    expect(atlas.tiles).toHaveLength(34);
+    expect(findTile(atlas, 'brick_facade_door').blockingCells).toEqual([[0, 0], [1, 0]]);
+    expect(findTile(atlas, 'leaves_pile').blockingCells).toEqual([]);
+  });
+
+  it('parses the v4 atlas: v3 tiles plus the three new pieces', () => {
+    const atlas = parseTileAtlas(v4Atlas, TILE_SIZE);
+    const names = atlas.tiles.map((tile) => tile.name);
+    expect(names).toEqual([...parseTileAtlas(v3Atlas, TILE_SIZE).tiles.map((tile) => tile.name), ...V4_PIECES]);
+    expect(findTile(atlas, 'lamp_iron_lit')).toMatchObject({ w: 1, h: 3, blockingCells: [[0, 2]] });
+    expect(findTile(atlas, 'shop_brick_awning')).toMatchObject({ w: 2, h: 2, blockingCells: [[0, 0], [1, 0], [1, 1]] });
+    expect(findTile(atlas, 'roof_timber_topdown')).toMatchObject({ w: 2, h: 2, blockingCells: [[0, 0], [1, 0], [0, 1], [1, 1]] });
+  });
+
+  it('reads collides as every cell blocking or none', () => {
+    const atlas = parseTileAtlas(hubAtlas, TILE_SIZE);
+    expect(findTile(atlas, 'tree_autumn').blockingCells).toEqual([[0, 0], [1, 0], [0, 1], [1, 1]]);
+    expect(findTile(atlas, 'fence_low').blockingCells).toEqual([]);
+  });
+
+  it('lists the sheet cells that block', () => {
+    const atlas = parseTileAtlas(atlasWith([{ ...cellTile, blocking_cells: [[1, 1], [0, 0]] }]), TILE_SIZE);
+    expect(blockingCellIndexes(atlas)).toEqual([0, 9]);
+  });
+
+  it('rejects a tile with neither collides nor blocking_cells', () => {
+    const bare = { name: 'crates', col: 0, row: 0, w: 2, h: 2, x: 0, y: 0 };
+    expect(() => parseTileAtlas(atlasWith([bare]), TILE_SIZE)).toThrow();
+  });
+
+  it('rejects blocking cells outside the tile or repeated', () => {
+    expect(() => parseTileAtlas(atlasWith([{ ...cellTile, blocking_cells: [[2, 0]] }]), TILE_SIZE)).toThrow(/inside the tile/);
+    expect(() => parseTileAtlas(atlasWith([{ ...cellTile, blocking_cells: [[0, 0], [0, 0]] }]), TILE_SIZE)).toThrow(/unique/);
   });
 });
 

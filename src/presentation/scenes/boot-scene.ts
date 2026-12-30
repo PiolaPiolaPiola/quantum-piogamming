@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { HUB_MAP, HUB_TILESET } from '../assets/tilesets';
+import { HUB_MAP, HUB_TILESET_IMAGES } from '../assets/tilesets';
 import { HubScene } from './hub-scene';
 
 // Loads the shared assets once, then hands over to the hub.
@@ -11,7 +11,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload(): void {
-    this.load.image(HUB_TILESET.key, HUB_TILESET.imageUrl);
+    for (const { key, imageUrl } of HUB_TILESET_IMAGES) this.load.image(key, imageUrl);
     this.load.tilemapTiledJSON(HUB_MAP.key, HUB_MAP.url);
   }
 
